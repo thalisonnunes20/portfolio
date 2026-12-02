@@ -140,7 +140,9 @@ class PortfolioViewsAndModelsTests(TestCase):
         self.assertContains(portfolio_resp, 'data-tab="versoes"')
         self.assertContains(portfolio_resp, 'data-src="/versoes/v2/"')
         self.assertContains(portfolio_resp, 'href="/versoes/v2/"')
-        self.assertContains(portfolio_resp, 'old.tsnunes.com.br')
+        self.assertContains(portfolio_resp, 'data-src="/versoes/v1/"')
+        self.assertContains(portfolio_resp, 'href="/versoes/v1/"')
+        self.assertNotContains(portfolio_resp, 'old.tsnunes.com.br')
 
         win_resp = self.client.get('/winserver2025/')
         self.assertEqual(win_resp.status_code, 200)
@@ -220,6 +222,32 @@ class PortfolioViewsAndModelsTests(TestCase):
 
                 traversal_resp = self.client.get('/versoes/v2/../../manage.py')
                 self.assertEqual(traversal_resp.status_code, 404)
+
+                v1 = root / 'v1'
+                (v1 / 'images').mkdir(parents=True)
+                (v1 / 'index.html').write_text(
+                    '<html><body><a href="/proxmox.html">Proxmox</a><img src="/images/logo.png"></body></html>',
+                    encoding='utf-8',
+                )
+                (v1 / 'proxmox.html').write_text(
+                    '<a href="/">Home</a><img src="/images/logo.png">',
+                    encoding='utf-8',
+                )
+                (v1 / 'images' / 'logo.png').write_bytes(b'PNGDATA')
+
+                v1_idx = self.client.get('/versoes/v1/')
+                self.assertEqual(v1_idx.status_code, 200)
+                self.assertContains(v1_idx, 'href="/versoes/v1/proxmox.html"')
+                self.assertContains(v1_idx, 'src="/versoes/v1/images/logo.png"')
+
+                v1_page = self.client.get('/versoes/v1/proxmox.html')
+                self.assertEqual(v1_page.status_code, 200)
+                self.assertContains(v1_page, 'href="/versoes/v1/"')
+                self.assertContains(v1_page, 'src="/versoes/v1/images/logo.png"')
+
+                v1_img = self.client.get('/versoes/v1/images/logo.png')
+                self.assertEqual(v1_img.status_code, 200)
+                v1_img.close()
 
     def test_sobremim_renders_only_sobremim_team_members(self):
         felipe = TeamMember.objects.create(

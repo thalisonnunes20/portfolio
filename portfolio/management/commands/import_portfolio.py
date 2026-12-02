@@ -659,8 +659,17 @@ def _parse_project_html(slug: str, html_path: Path) -> dict:
             if ver['tag'] == 'v2.0':
                 ver['is_atual'] = False
                 ver['pasta_local'] = 'v2'
+                ver['preview_url'] = ''
                 ver['preview_label'] = '/versoes/v2/'
                 ver['link_texto'] = 'Abrir Portfólio v2.0'
+                ver['link_texto_en'] = 'Open Portfolio v2.0'
+            elif ver['tag'] == 'v1.0':
+                ver['is_atual'] = False
+                ver['pasta_local'] = 'v1'
+                ver['preview_url'] = ''
+                ver['preview_label'] = '/versoes/v1/'
+                ver['link_texto'] = 'Abrir Portfólio v1.0'
+                ver['link_texto_en'] = 'Open Portfolio v1.0'
         versions.insert(0, {
             'ordem': 0,
             'is_atual': True,

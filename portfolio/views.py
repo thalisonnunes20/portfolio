@@ -466,7 +466,7 @@ def _rewrite_legacy_text(file_path: Path, version: str, text: str) -> str:
         )
     if suffix == '.js':
         return re.sub(
-            r'(["\'])/(assets/|projects\.json)',
+            r'(["\'])/(assets/|images/|projects\.json)',
             rf'\1{base}/\2',
             text,
         )
