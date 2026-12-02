@@ -1,0 +1,27 @@
+services:
+  portfolio:
+    image: ghcr.io/thalisonnunes20/portfolio:${IMAGE_TAG:-upgrade-for-django}
+    build: .
+    container_name: portfolio
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:80"
+    environment:
+      DJANGO_SECRET_KEY: "${DJANGO_SECRET_KEY:-django-insecure-troque-em-producao}"
+      DJANGO_DEBUG: "${DJANGO_DEBUG:-False}"
+      DJANGO_ALLOWED_HOSTS: "${DJANGO_ALLOWED_HOSTS:-*}"
+      DJANGO_CSRF_TRUSTED_ORIGINS: "${DJANGO_CSRF_TRUSTED_ORIGINS:-http://localhost:8000,http://127.0.0.1:8000}"
+      DJANGO_AUTO_IMPORT: "${DJANGO_AUTO_IMPORT:-True}"
+      DJANGO_SERVE_MEDIA: "${DJANGO_SERVE_MEDIA:-False}"
+      DJANGO_DB_PATH: /app/data/db.sqlite3
+      DJANGO_MEDIA_ROOT: /app/media
+      DJANGO_LEGACY_VERSIONS_ROOT: /app/legacy_versions
+      DJANGO_SUPERUSER_USERNAME: "${DJANGO_SUPERUSER_USERNAME:-}"
+      DJANGO_SUPERUSER_EMAIL: "${DJANGO_SUPERUSER_EMAIL:-}"
+      DJANGO_SUPERUSER_PASSWORD: "${DJANGO_SUPERUSER_PASSWORD:-}"
+      GUNICORN_WORKERS: "${GUNICORN_WORKERS:-2}"
+      GUNICORN_THREADS: "${GUNICORN_THREADS:-4}"
+    volumes:
+      - ./data:/app/data
+      - ./media:/app/media
+      - ./legacy_versions:/app/legacy_versions

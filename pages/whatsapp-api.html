@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API do WhatsApp</title>
+<link rel="icon" type="/image/svg+xml" href="/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/assets/css/pages/project.css">
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<a href="/" class="home-btn" title="Voltar ao Portfólio"><i class="fas fa-home"></i></a>
+
+<header>
+  <h1 data-aos="fade-up">API do WhatsApp</h1>
+  <p data-aos="fade-up" data-aos-delay="200" style="color:#94a3b8;font-size:1.2rem">
+    Multi-atendimento • Empresas • Node.js • Django
+  </p>
+</header>
+
+<main>
+  <div class="content-desktop">
+    <div class="image-container" data-aos="fade-up">
+      <img src="/assets/images/whatsapp-api.jpg" alt="WhatsApp API">
+    </div>
+
+    <div class="description-container" data-aos="fade-up" data-aos-delay="200">
+      <h2>Descrição</h2>
+
+      <p>
+        A API do WhatsApp é uma solução de multi-atendimento inovadora que permite conectar várias empresas e seus respectivos funcionários utilizando apenas um único número de WhatsApp. O sistema facilita a gestão de conversas, aumenta a produtividade e centraliza a comunicação de diferentes setores.
+      </p>
+
+      <div class="descricao-detalhada">
+
+          <h3>Multi-atendimento Centralizado</h3>
+          <ul>
+              <li>Múltiplos atendentes respondendo pelo mesmo número de WhatsApp.</li>
+              <li>Separação de conversas e departamentos para diferentes empresas.</li>
+              <li>Aumento significativo na eficiência do suporte ao cliente.</li>
+              <li>Painel unificado para monitorar todas as interações.</li>
+              <li>Distribuição inteligente de mensagens.</li>
+          </ul>
+
+          <h3>Integração e Flexibilidade</h3>
+          <ul>
+              <li>API flexível e de fácil integração com outros sistemas e CRMs.</li>
+              <li>Possibilidade de conectar dezenas de filiais sob uma única identidade.</li>
+              <li>Mensagens em tempo real sem delays, utilizando WebSockets.</li>
+              <li>Suporte ao envio e recebimento de mídias, documentos e áudios.</li>
+              <li>Sincronização instantânea de conversas em todos os dispositivos logados.</li>
+          </ul>
+
+          <h3>Tecnologias Utilizadas</h3>
+          <ul>
+              <li>Microsserviço de comunicação com WhatsApp desenvolvido em Node.js.</li>
+              <li>Painel administrativo e regras de negócio com Django.</li>
+              <li>Bancos de dados estruturados para alto volume de mensagens.</li>
+              <li>Frontend responsivo e otimizado para chat simultâneo.</li>
+              <li>Arquitetura escalável para suprir a demanda de grandes corporações.</li>
+          </ul>
+
+          <div style="margin-top: 20px; margin-bottom: 8px; text-align: center;">
+            <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 8px;">Link para acessar o projeto:</p>
+              <a href="#" target="_blank" style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 8px;
+                  color: #38bdf8;
+                  text-decoration: none;
+                  font-size: 0.95rem;
+                  font-weight: 600;
+                  border: 1px solid #38bdf830;
+                  padding: 8px 16px;
+                  border-radius: 6px;
+                  transition: background 0.2s, border-color 0.2s;">
+                  <i class="fab fa-whatsapp"></i>
+                  API WhatsApp
+              </a>
+          </div>
+
+          <div style="margin-top: 20px;">
+              <span class="badge">WhatsApp</span>
+              <span class="badge">API</span>
+              <span class="badge">Django</span>
+              <span class="badge">Node.js</span>
+              <span class="badge">Multi-tenant</span>
+              <span class="badge">Atendimento</span>
+              <span class="badge">SaaS</span>
+          </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="documentacao-tabs" data-aos="fade-up" data-aos-delay="300">
+      <h2>Documentação</h2>
+
+      <div class="tabs-header">
+          <button class="tab-btn active" data-tab="github">Visualização GitHub</button>
+          <button class="tab-btn" data-tab="galeria">Galeria do Projeto</button>
+          <button class="tab-btn" data-tab="recursos">Recursos Técnicos</button>
+      </div>
+
+      <div class="tabs-content-container">
+
+          <div class="tab-content active" id="tab-github">
+              <div class="github-embed">
+                  <h3 style="color: #f8fafc; margin-bottom: 20px;">
+                      <i class="fab fa-github"></i> Projeto no GitHub
+                  </h3>
+
+                  <div id="github-card" style="
+                      background: #0d1117;
+                      border-radius: 12px;
+                      padding: 25px;
+                      border: 1px solid #30363d;
+                      margin-bottom: 20px;">
+
+                      <div id="github-content" style="text-align: center; padding: 20px 0;">
+                          <div class="loading-spinner" style="font-size: 2rem; color: #38bdf8;">
+                              <i class="fas fa-spinner fa-spin"></i>
+                          </div>
+                          <p style="color: #8b949e; margin-top: 10px;">
+                              Carregando informações do GitHub...
+                          </p>
+                      </div>
+
+                  </div>
+
+                  <div style="text-align: center;">
+                      <a id="github-link" href="#" target="_blank" style="
+                          display: inline-flex;
+                          align-items: center;
+                          gap: 10px;
+                          background: #238636;
+                          color: white;
+                          padding: 12px 25px;
+                          border-radius: 8px;
+                          text-decoration: none;
+                          font-weight: 600;">
+
+                          <i class="fab fa-github"></i>
+                          <span id="btn-text">Abrir no GitHub</span>
+
+                      </a>
+                  </div>
+
+              </div>
+          </div>
+
+          <div class="tab-content" id="tab-galeria">
+
+              <p style="text-align:center;">
+                  Capturas de tela do sistema de multi-atendimento da API do WhatsApp.
+              </p>
+
+              <div class="galeria-projeto">
+
+                  <div class="galeria-item">
+                      <img src="/assets/images/whatsapp-api-dashboard.jpg" alt="Dashboard">
+                      <div class="galeria-descricao">
+                          <strong>Dashboard</strong><br>
+                          Visão geral dos atendimentos e métricas.
+                      </div>
+                  </div>
+
+                  <div class="galeria-item">
+                      <img src="/assets/images/whatsapp-api-chat.jpg" alt="Chat">
+                      <div class="galeria-descricao">
+                          <strong>Tela de Chat</strong><br>
+                          Interface estilo web para interação com os clientes.
+                      </div>
+                  </div>
+
+                  <div class="galeria-item">
+                      <img src="/assets/images/whatsapp-api-admin.jpg" alt="Admin">
+                      <div class="galeria-descricao">
+                          <strong>Painel Administrativo</strong><br>
+                          Gestão de empresas, setores e usuários pelo Django.
+                      </div>
+                  </div>
+
+              </div>
+
+          </div>
+
+          <div class="tab-content" id="tab-recursos">
+
+              <h3>Recursos Técnicos do Projeto</h3>
+
+              <ul>
+                  <li><strong>Core API WhatsApp:</strong> Node.js</li>
+                  <li><strong>Backend e Regras de Negócio:</strong> Django</li>
+                  <li><strong>Comunicação em Tempo Real:</strong> WebSockets</li>
+                  <li><strong>Gestão de Múltiplos Inquilinos:</strong> Arquitetura multi-tenant</li>
+                  <li><strong>Frontend:</strong> Interface interativa para gerir os chats</li>
+                  <li><strong>Objetivo:</strong> Unificar múltiplos atendimentos em um único número</li>
+              </ul>
+
+              <div style="margin-top:20px;">
+                  <span class="badge">Node.js</span>
+                  <span class="badge">Django</span>
+                  <span class="badge">WebSockets</span>
+                  <span class="badge">Multi-tenant</span>
+                  <span class="badge">API</span>
+              </div>
+
+              <div class="github-note">
+                  <strong>Nota:</strong> Este projeto revoluciona a forma como as empresas gerenciam o contato via WhatsApp. Em vez de comprar dezenas de celulares corporativos, a API centraliza as mensagens utilizando a robustez do Node.js para conectar com o WhatsApp e a segurança do Django para orquestrar as permissões, empresas e painéis administrativos.
+              </div>
+
+          </div>
+
+      </div>
+  </div>
+
+</main>
+
+<div class="modal-galeria" id="modal-galeria">
+    <span class="modal-fechar" id="modal-fechar">
+        <i class="fas fa-times"></i>
+    </span>
+
+    <button class="modal-nav modal-prev" id="modal-prev">
+        <i class="fas fa-chevron-left"></i>
+    </button>
+
+    <button class="modal-nav modal-next" id="modal-next">
+        <i class="fas fa-chevron-right"></i>
+    </button>
+
+    <div class="modal-imagem-container">
+        <img class="modal-imagem" id="modal-imagem" src="" alt="Imagem ampliada">
+    </div>
+</div>
+
+<a href="#" class="scroll-to-top" title="Voltar ao Topo">
+    <i class="fas fa-arrow-up"></i>
+</a>
+
+<footer>© 2026 - Thalison Nunes</footer>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+const SEU_USUARIO = "thalisonnunes20";
+const SEU_REPOSITORIO = "whatsapp-api";
+</script>
+
+<script src="/assets/js/pages/project.js"></script>
+
+</body>
+</html>

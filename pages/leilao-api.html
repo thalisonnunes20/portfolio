@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API de Leilão de Serviços</title>
+    <link rel="icon" type="/image/svg+xml" href="/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/pages/project.css">
+</head>
+
+<body>
+
+    <canvas id="particles-canvas"></canvas>
+
+    <a href="/" class="home-btn" title="Voltar ao Portfólio"><i class="fas fa-home"></i></a>
+
+    <header>
+        <h1 data-aos="fade-up">API de Leilão de Serviços</h1>
+        <p data-aos="fade-up" data-aos-delay="200" style="color:#94a3b8;font-size:1.2rem">
+            Leilão • Serviços • Ofertas Dinâmicas • API REST
+        </p>
+    </header>
+
+    <main>
+        <div class="content-desktop">
+            <div class="image-container" data-aos="fade-up">
+                <img src="/assets/images/apileilao0.png" alt="API de Leilão de Serviços">
+            </div>
+
+            <div class="description-container" data-aos="fade-up" data-aos-delay="200">
+                <h2>Descrição</h2>
+
+                <p>
+                    A API de Leilão de Serviços é uma plataforma projetada para conectar clientes e prestadores de
+                    serviço através de um sistema dinâmico de lances. Clientes publicam necessidades de serviços, e
+                    profissionais competem oferecendo os melhores orçamentos, promovendo um ecossistema justo e
+                    competitivo.
+                </p>
+
+                <div class="descricao-detalhada">
+
+                    <h3>Sistema de Leilão</h3>
+                    <ul>
+                        <li>Publicação de serviços com requisitos detalhados e prazo máximo.</li>
+                        <li>Sistema de lances em tempo real para profissionais cadastrados.</li>
+                        <li>Mecanismo de lance automático e contrapropostas.</li>
+                        <li>Notificações em tempo real sobre o andamento do leilão.</li>
+                        <li>Filtros avançados e categorias específicas para serviços.</li>
+                    </ul>
+
+                    <h3>Confiabilidade e Segurança</h3>
+                    <ul>
+                        <li>Sistema de avaliação e reputação integrado para prestadores e clientes.</li>
+                        <li>Garantia de transações seguras e termos de acordo digitais.</li>
+                        <li>Autenticação forte com tokens JWT e proteção de rotas.</li>
+                        <li>Auditoria completa de lances e histórico de leilões encerrados.</li>
+                        <li>Processamento de filas para lidar com encerramentos simultâneos de leilões.</li>
+                    </ul>
+
+                    <h3>Tecnologias Utilizadas</h3>
+                    <ul>
+                        <li>Backend desenvolvido com foco em performance.</li>
+                        <li>Banco de dados relacional para consistência transacional.</li>
+                        <li>WebSockets para atualizações de lances instantâneos sem necessidade de recarregar.</li>
+                        <li>Arquitetura orientada a serviços (SOA) e RESTful.</li>
+                        <li>Hospedagem escalável para suportar altos picos de acesso durante encerramentos.</li>
+                    </ul>
+
+                    <div style="margin-top: 20px; margin-bottom: 8px; text-align: center;">
+                        <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 8px;">Link para acessar o projeto:
+                        </p>
+                        <a href="https://azservs.com/" target="_blank" style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 8px;
+                  color: #38bdf8;
+                  text-decoration: none;
+                  font-size: 0.95rem;
+                  font-weight: 600;
+                  border: 1px solid #38bdf830;
+                  padding: 8px 16px;
+                  border-radius: 6px;
+                  transition: background 0.2s, border-color 0.2s;">
+                            <i class="fas fa-external-link-alt"></i>
+                            AZ Serviços
+                        </a>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <span class="badge">API</span>
+                        <span class="badge">Leilão</span>
+                        <span class="badge">Serviços</span>
+                        <span class="badge">Backend</span>
+                        <span class="badge">REST</span>
+                        <span class="badge">WebSockets</span>
+                        <span class="badge">Marketplace</span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="documentacao-tabs" data-aos="fade-up" data-aos-delay="300">
+            <h2>Documentação</h2>
+
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="colaboradores">Colaboradores</button>
+                <button class="tab-btn" data-tab="galeria">Galeria do Projeto</button>
+                <button class="tab-btn" data-tab="recursos">Recursos Técnicos</button>
+            </div>
+
+            <div class="tabs-content-container">
+
+                <div class="tab-content active" id="tab-colaboradores">
+                    <h3 style="color: #f8fafc; margin-bottom: 20px;">
+                        <i class="fas fa-users"></i> Colaboradores do Projeto
+                    </h3>
+                    <div id="colaboradores-container" data-members="0">
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-galeria">
+
+                    <p style="text-align:center;">
+                        Capturas de tela e exemplos da plataforma de Leilão de Serviços.
+                    </p>
+
+                    <div class="galeria-projeto">
+
+                        <div class="galeria-item">
+                            <img src="/assets/images/apileilao1.png" alt="Painel">
+                            <div class="galeria-descricao">
+                                <strong>Dashboard Analytics</strong><br>
+                                Visão geral dos leilões ativos e lances recentes.
+                            </div>
+                        </div>
+
+                        <div class="galeria-item">
+                            <img src="/assets/images/apileilao2.png" alt="Detalhes">
+                            <div class="galeria-descricao">
+                                <strong>Categorias de Serviços</strong><br>
+                                Visualização de serviço com histórico de lances em tempo real.
+                            </div>
+                        </div>
+
+                        <div class="galeria-item">
+                            <img src="/assets/images/apilailao3.png" alt="Admin">
+                            <div class="galeria-descricao">
+                                <strong>Personalização</strong><br>
+                                Personalização Total da Tela de Login
+                            </div>
+                        </div>
+
+                        <div class="galeria-item">
+                            <img src="/assets/images/apilailao4.png" alt="Admin">
+                            <div class="galeria-descricao">
+                                <strong>Central de Atendimento</strong><br>
+                                Central de Atendimento ao Cliente.
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="tab-content" id="tab-recursos">
+
+                    <h3>Recursos Técnicos do Projeto</h3>
+
+                    <ul>
+                        <li><strong>Arquitetura:</strong> API RESTful robusta e escalável</li>
+                        <li><strong>Tempo Real:</strong> Integração com WebSockets para lances instantâneos</li>
+                        <li><strong>Segurança:</strong> Controle rigoroso de acesso e prevenção de fraudes</li>
+                        <li><strong>Filas em Segundo Plano:</strong> Para encerramento automático de leilões</li>
+                        <li><strong>Frontend-agnostic:</strong> Pode ser consumida por apps web ou mobile</li>
+                        <li><strong>Objetivo:</strong> Democratizar a contratação de serviços por lances</li>
+                    </ul>
+
+                    <div style="margin-top:20px;">
+                        <span class="badge">API</span>
+                        <span class="badge">Backend</span>
+                        <span class="badge">WebSockets</span>
+                        <span class="badge">SaaS</span>
+                        <span class="badge">Arquitetura</span>
+                    </div>
+
+                    <div class="github-note">
+                        <strong>Nota:</strong> Esta API foi desenvolvida para suportar alta concorrência. Durante os
+                        minutos finais de um leilão de serviço procurado, a plataforma é capaz de lidar com dezenas de
+                        lances por segundo, garantindo consistência no banco de dados e atualização instantânea para
+                        todos os usuários conectados.
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- TEAM MODAL -->
+    <div class="team-modal" id="team-modal">
+        <div class="team-modal-inner" id="team-modal-inner">
+            <div class="team-modal-header">
+                <div class="team-modal-photo" id="tm-photo">
+                    <img id="tm-photo-img" src="" alt="">
+                </div>
+                <div class="team-modal-title">
+                    <div class="team-modal-name" id="tm-name">Nome</div>
+                    <div class="team-modal-role-badge" id="tm-role">Cargo</div>
+                    <div class="team-modal-location" id="tm-location"><i class="fas fa-map-marker-alt"></i> <span
+                            id="tm-location-text">Local</span></div>
+                    <div class="team-modal-socials" id="tm-socials"></div>
+                </div>
+                <div class="team-modal-close" id="team-modal-close"><i class="fas fa-times"></i></div>
+            </div>
+            <div class="team-modal-body" id="tm-body"></div>
+        </div>
+    </div>
+
+    <div class="modal-galeria" id="modal-galeria">
+        <span class="modal-fechar" id="modal-fechar">
+            <i class="fas fa-times"></i>
+        </span>
+
+        <button class="modal-nav modal-prev" id="modal-prev">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <button class="modal-nav modal-next" id="modal-next">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="modal-imagem-container">
+            <img class="modal-imagem" id="modal-imagem" src="" alt="Imagem ampliada">
+        </div>
+    </div>
+
+    <a href="#" class="scroll-to-top" title="Voltar ao Topo">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <footer>© 2026 - Thalison Nunes</footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="/assets/js/pages/sobremim.js?v=2"></script>
+    <script src="/assets/js/pages/project.js?v=2"></script>
+
+</body>
+
+</html>

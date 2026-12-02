@@ -6,6 +6,20 @@ AOS.init({duration:1000,once:true,offset:100});
 document.addEventListener('DOMContentLoaded', function() {
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabContents = document.querySelectorAll('.tab-content');
+
+    function loadLazyIframes(container) {
+        if (!container) return;
+        container.querySelectorAll('iframe[data-src]').forEach(iframe => {
+            if (iframe.dataset.loaded) return;
+            iframe.dataset.loaded = '1';
+            const fallback = iframe.parentElement ? iframe.parentElement.querySelector('.versao-fallback') : null;
+            if (fallback) fallback.style.display = 'flex';
+            iframe.onload = () => { if (fallback) fallback.style.display = 'none'; };
+            iframe.onerror = () => { if (fallback) fallback.style.display = 'flex'; };
+            iframe.src = iframe.dataset.src;
+        });
+    }
+
     tabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             tabBtns.forEach(b => b.classList.remove('active'));
@@ -13,9 +27,15 @@ document.addEventListener('DOMContentLoaded', function() {
             btn.classList.add('active');
             const tabId = btn.getAttribute('data-tab');
             const tabContent = document.getElementById(`tab-${tabId}`);
-            if (tabContent) tabContent.classList.add('active');
+            if (tabContent) {
+                tabContent.classList.add('active');
+                loadLazyIframes(tabContent);
+            }
         });
     });
+
+    const activeTab = document.querySelector('.tab-content.active');
+    if (activeTab) loadLazyIframes(activeTab);
 });
 
 // ===================== GITHUB CARD =====================
@@ -26,13 +46,34 @@ document.addEventListener('DOMContentLoaded', function() {
     const card    = document.getElementById('github-content');
     const link    = document.getElementById('github-link');
     const btnText = document.getElementById('btn-text');
+    if (!card || !link || !btnText) return;
 
-    if (!SEU_USUARIO || !SEU_REPOSITORIO) {
-        card.innerHTML = `<div style="text-align:center;"><i class="fab fa-github" style="font-size:3rem;color:#8b949e;"></i><p style="color:#8b949e;margin-top:15px;">Configure seu usuário e repositório nas variáveis JavaScript</p></div>`;
-        link.href = "https://github.com"; btnText.textContent = "Visitar GitHub"; return;
+    let i18n = {};
+    const i18nEl = document.getElementById('portfolio-i18n');
+    if (i18nEl) {
+        try { i18n = JSON.parse(i18nEl.textContent || '{}'); } catch (e) {}
+    }
+    const T = {
+        ghConfigMissing: i18n.ghConfigMissing || 'Configure seu usuário e repositório no painel de gerência',
+        ghVisit: i18n.ghVisit || 'Visitar GitHub',
+        ghNoDesc: i18n.ghNoDesc || 'Sem descrição disponível',
+        ghSize: i18n.ghSize || 'Tamanho',
+        ghLastUpdate: i18n.ghLastUpdate || 'Última atualização:',
+        ghViewPrefix: i18n.ghViewPrefix || 'Ver',
+        ghRateLimit: i18n.ghRateLimit || 'Limite de requisições da API GitHub atingido. Tente novamente em alguns minutos.',
+        ghNotFoundSuffix: i18n.ghNotFoundSuffix || 'privado ou não encontrado.',
+        ghViewProfile: i18n.ghViewProfile || 'Ver perfil no GitHub',
+    };
+
+    const user = typeof SEU_USUARIO !== 'undefined' ? SEU_USUARIO : '';
+    const repo = typeof SEU_REPOSITORIO !== 'undefined' ? SEU_REPOSITORIO : '';
+
+    if (!user || !repo) {
+        card.innerHTML = `<div style="text-align:center;"><i class="fab fa-github" style="font-size:3rem;color:#8b949e;"></i><p style="color:#8b949e;margin-top:15px;">${T.ghConfigMissing}</p></div>`;
+        link.href = "https://github.com"; btnText.textContent = T.ghVisit; return;
     }
 
-    fetch(`https://api.github.com/repos/${SEU_USUARIO}/${SEU_REPOSITORIO}`)
+    fetch(`https://api.github.com/repos/${user}/${repo}`)
         .then(r => {
             if (!r.ok) throw new Error(`HTTP ${r.status}`);
             return r.json();
@@ -41,8 +82,8 @@ document.addEventListener('DOMContentLoaded', function() {
             if (dados.message) throw new Error(dados.message);
             card.innerHTML = `
                 <div style="text-align:left;">
-                    <h4 style="color:#f0f6fc;margin-bottom:10px;">${dados.name || SEU_REPOSITORIO}</h4>
-                    <p style="color:#8b949e;margin-bottom:15px;">${dados.description || 'Sem descrição disponível'}</p>
+                    <h4 style="color:#f0f6fc;margin-bottom:10px;">${dados.name || repo}</h4>
+                    <p style="color:#8b949e;margin-bottom:15px;">${dados.description || T.ghNoDesc}</p>
                     <div style="display:flex;gap:20px;margin-top:20px;">
                         <div style="text-align:center;">
                             <div style="color:#f0f6fc;font-size:1.5rem;font-weight:bold;">${dados.stargazers_count || '0'}</div>
@@ -54,24 +95,24 @@ document.addEventListener('DOMContentLoaded', function() {
                         </div>
                         <div style="text-align:center;">
                             <div style="color:#f0f6fc;font-size:1.5rem;font-weight:bold;">${dados.size ? (dados.size/1024).toFixed(1) : '0'} MB</div>
-                            <div style="color:#8b949e;font-size:0.9rem;"><i class="fas fa-database"></i> Tamanho</div>
+                            <div style="color:#8b949e;font-size:0.9rem;"><i class="fas fa-database"></i> ${T.ghSize}</div>
                         </div>
                     </div>
                     <div style="margin-top:20px;padding-top:15px;border-top:1px solid #30363d;">
-                        <small style="color:#8b949e;"><i class="far fa-clock"></i> Última atualização: ${new Date(dados.updated_at).toLocaleDateString('pt-BR')}</small>
+                        <small style="color:#8b949e;"><i class="far fa-clock"></i> ${T.ghLastUpdate} ${new Date(dados.updated_at).toLocaleDateString(document.documentElement.lang || 'pt-BR')}</small>
                     </div>
                 </div>`;
-            link.href = dados.html_url || `https://github.com/${SEU_USUARIO}/${SEU_REPOSITORIO}`;
-            btnText.textContent = `Ver ${dados.name || SEU_REPOSITORIO}`;
+            link.href = dados.html_url || `https://github.com/${user}/${repo}`;
+            btnText.textContent = `${T.ghViewPrefix} ${dados.name || repo}`;
         })
         .catch(err => {
             const isRateLimit = err.message && err.message.toLowerCase().includes('rate limit');
             const msg = isRateLimit
-                ? 'Limite de requisições da API GitHub atingido. Tente novamente em alguns minutos.'
-                : `Repositório <strong>${SEU_REPOSITORIO}</strong> privado ou não encontrado.`;
+                ? T.ghRateLimit
+                : `<strong>${repo}</strong> ${T.ghNotFoundSuffix}`;
             card.innerHTML = `<div style="text-align:center;"><i class="fab fa-github" style="font-size:3rem;color:#8b949e;"></i><p style="color:#8b949e;margin-top:15px;">${msg}</p></div>`;
-            link.href = `https://github.com/${SEU_USUARIO}`;
-            btnText.textContent = "Ver perfil no GitHub";
+            link.href = `https://github.com/${user}`;
+            btnText.textContent = T.ghViewProfile;
         });
 });
 
@@ -84,6 +125,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const modalFechar  = document.getElementById('modal-fechar');
     const modalPrev    = document.getElementById('modal-prev');
     const modalNext    = document.getElementById('modal-next');
+    if (!modal || !modalImg || !modalFechar || !modalPrev || !modalNext || !galeriaItens.length) return;
     let indiceAtual = 0;
 
     function ajustar() {
@@ -121,6 +163,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // Botão Voltar ao Topo
 document.addEventListener('DOMContentLoaded', function() {
     const scrollBtn = document.querySelector('.scroll-to-top');
+    if (!scrollBtn) return;
     window.addEventListener('scroll', () => scrollBtn.classList.toggle('visible', window.scrollY > 500));
     scrollBtn.addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 });

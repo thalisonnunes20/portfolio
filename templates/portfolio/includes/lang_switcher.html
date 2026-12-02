@@ -1,0 +1,38 @@
+<div class="lang-switcher" aria-label="Idioma / Language">
+  <a href="{% url 'portfolio:set_language' 'pt' %}?next={{ request.get_full_path|urlencode }}"
+     class="lang-btn {% if lang == 'pt' %}active{% endif %}"
+     title="Português (Brasil)">
+    <svg class="lang-flag" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="28" height="20" rx="2" fill="#009B3A"/>
+      <polygon points="14,2.5 25.5,10 14,17.5 2.5,10" fill="#FFDF00"/>
+      <circle cx="14" cy="10" r="4.3" fill="#002776"/>
+      <path d="M10.1 9.5 C12.5 8.5, 15.6 8.8, 17.9 10.6" stroke="#FFFFFF" stroke-width="0.9" fill="none"/>
+    </svg>
+    <span>PT</span>
+  </a>
+  <a href="{% url 'portfolio:set_language' 'en' %}?next={{ request.get_full_path|urlencode }}"
+     class="lang-btn {% if lang == 'en' %}active{% endif %}"
+     title="English (US)">
+    <svg class="lang-flag" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="28" height="20" rx="2" fill="#FFFFFF"/>
+      <rect y="0" width="28" height="1.54" fill="#B22234"/>
+      <rect y="3.08" width="28" height="1.54" fill="#B22234"/>
+      <rect y="6.15" width="28" height="1.54" fill="#B22234"/>
+      <rect y="9.23" width="28" height="1.54" fill="#B22234"/>
+      <rect y="12.31" width="28" height="1.54" fill="#B22234"/>
+      <rect y="15.38" width="28" height="1.54" fill="#B22234"/>
+      <rect y="18.46" width="28" height="1.54" fill="#B22234"/>
+      <rect width="12.5" height="10.77" fill="#3C3B6E"/>
+      <circle cx="3" cy="2.6" r="0.65" fill="#FFFFFF"/>
+      <circle cx="6.2" cy="2.6" r="0.65" fill="#FFFFFF"/>
+      <circle cx="9.4" cy="2.6" r="0.65" fill="#FFFFFF"/>
+      <circle cx="4.6" cy="5.3" r="0.65" fill="#FFFFFF"/>
+      <circle cx="7.8" cy="5.3" r="0.65" fill="#FFFFFF"/>
+      <circle cx="3" cy="8" r="0.65" fill="#FFFFFF"/>
+      <circle cx="6.2" cy="8" r="0.65" fill="#FFFFFF"/>
+      <circle cx="9.4" cy="8" r="0.65" fill="#FFFFFF"/>
+    </svg>
+    <span>EN</span>
+  </a>
+</div>
+

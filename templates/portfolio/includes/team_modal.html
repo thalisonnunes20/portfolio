@@ -1,0 +1,26 @@
+{% load static %}
+<!-- TEAM MODAL -->
+<div class="team-modal" id="team-modal">
+  <div class="team-modal-inner" id="team-modal-inner">
+    <div class="team-modal-header">
+      <div class="team-modal-photo" id="tm-photo">
+        <div class="team-modal-photo-ph">
+          <i class="fas fa-user" id="tm-photo-icon"></i>
+          <span id="tm-photo-hint">{{ ui.no_photo }}</span>
+        </div>
+        <img id="tm-photo-img" src="" alt="" style="display:none">
+      </div>
+      <div class="team-modal-title">
+        <div class="team-modal-name" id="tm-name">{{ ui.member_name_placeholder }}</div>
+        <div class="team-modal-role-badge" id="tm-role">{{ ui.member_role_placeholder }}</div>
+        <div class="team-modal-location" id="tm-location"><i class="fas fa-map-marker-alt"></i> <span id="tm-location-text">{{ ui.member_loc_placeholder }}</span></div>
+        <div class="team-modal-socials" id="tm-socials"></div>
+      </div>
+      <div class="team-modal-close" id="team-modal-close"><i class="fas fa-times"></i></div>
+    </div>
+    <div class="team-modal-body" id="tm-body"></div>
+  </div>
+</div>
+
+{{ members_data|json_script:"team-members-data" }}
+<script src="{% static 'js/pages/team.js' %}?v=2"></script>

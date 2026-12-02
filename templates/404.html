@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ ui.html_lang }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ ui.not_found_title }}</title>
+<link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/pages/404.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages/lang_switcher.css' %}">
+</head>
+
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+{% include "portfolio/includes/lang_switcher.html" %}
+
+<div class="container">
+
+<div class="icon">🚧</div>
+
+<h1>404</h1>
+
+<h2>{{ ui.not_found_heading }}</h2>
+
+<p>
+{{ ui.not_found_text }}
+</p>
+
+<a href="{% url 'portfolio:home' %}" class="btn">{{ ui.not_found_btn }}</a>
+
+</div>
+
+<script src="{% static 'js/pages/404.js' %}"></script>
+</body>
+</html>

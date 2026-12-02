@@ -1,5 +1,6 @@
 (function(){
   const canvas=document.getElementById('particles-canvas');
+  if(!canvas) return;
   const ctx=canvas.getContext('2d');
   const COLORS=[[56,189,248],[14,165,233],[99,102,241],[148,163,184],[186,230,253],[96,165,250]];
   const COUNT=90;
@@ -36,6 +37,8 @@
 
 (function(){
   const modal = document.getElementById('modal-lightbox');
+  if(!modal) return;
+
   const modalImg = document.getElementById('modal-img');
   const modalCaption = document.getElementById('modal-caption');
   const btnClose = document.getElementById('modal-close');
@@ -70,17 +73,20 @@
     document.body.style.overflow = 'auto';
   }
 
-  document.getElementById('cert-galeria').addEventListener('click', e => {
-    const item = e.target.closest('.formacao-card[data-img]');
-    if(!item || !item.dataset.img) return;
-    items = getItems();
-    open(items.indexOf(item));
-  });
+  const certGaleria = document.getElementById('cert-galeria');
+  if(certGaleria){
+    certGaleria.addEventListener('click', e => {
+      const item = e.target.closest('.formacao-card[data-img]');
+      if(!item || !item.dataset.img) return;
+      items = getItems();
+      open(items.indexOf(item));
+    });
+  }
 
-  btnClose.addEventListener('click', close);
+  if(btnClose) btnClose.addEventListener('click', close);
   modal.addEventListener('click', e => { if(e.target === modal || e.target === document.querySelector('.modal-content-wrap')) close(); });
-  btnPrev.addEventListener('click', () => { idx = (idx - 1 + items.length) % items.length; show(); });
-  btnNext.addEventListener('click', () => { idx = (idx + 1) % items.length; show(); });
+  if(btnPrev) btnPrev.addEventListener('click', () => { idx = (idx - 1 + items.length) % items.length; show(); });
+  if(btnNext) btnNext.addEventListener('click', () => { idx = (idx + 1) % items.length; show(); });
   document.addEventListener('keydown', e => {
     if(modal.style.display !== 'block') return;
     if(e.key === 'Escape') close();
@@ -91,206 +97,7 @@
 
 AOS.init({duration:900, once:true, offset:80});
 const scrollBtn = document.getElementById('scroll-to-top');
-window.addEventListener('scroll', () => scrollBtn.classList.toggle('visible', window.scrollY > 500));
-scrollBtn.addEventListener('click', e => { e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); });
-
-/* ===== TEAM DATA ===== */
-(function(){
-  const MEMBERS = [
-    {
-      name: "Felipe Gomes da Silva",
-      role: "Desenvolvedor Back End",
-      photo: "/assets/images/felipe.jpeg", // URL da foto — deixe vazio para placeholder
-      location: "Itu, SP",
-      github: "https://github.com/felipegomes12",   // preencha com o usuário real
-      linkedin: "https://www.linkedin.com/in/felipe-gomes-da-silva-48255127a/", // preencha com o usuário real
-      bio: "Sou apaixonado por tecnologia e desenvolvimento, com foco em criar soluções práticas e eficientes usando Python, Django, JavaScript e automações para servidores Linux. Tenho experiência com integração de APIs, otimização de sistemas e infraestrutura web, além de gostar de explorar novas tecnologias, games e emulação. Busco sempre aprender mais e transformar ideias em projetos funcionais e bem estruturados.",
-      skills: ["Python", "Django", "JavaScript", "Linux / Ubuntu Server", "APIs REST", "MySQL"],
-      exp: [
-        {
-          cargo: "Desenvolvedor Full Stack",
-          empresa: "AutoEquip",
-          periodo: "2023-2025",
-          desc: "Atuação como desenvolvedor Full Stack e suporte técnico, realizando desenvolvimento e manutenção de sistemas web, integração de APIs, gerenciamento de banco de dados e infraestrutura Linux. Responsável também pelo suporte aos usuários, resolução de problemas técnicos, monitoramento de serviços e otimização de processos internos."
-        },
-        // {
-        //   cargo: "Técnico de TI",
-        //   empresa: "Outra Empresa",
-        //   periodo: "2019 – 2022",
-        //   desc: "Suporte técnico nível 1 e 2, configuração de estações de trabalho e auxílio na migração de ambientes para nuvem."
-        // }
-      ]
-    },
-    {
-      name: "Maria Costa",
-      role: "Desenvolvedora Full Stack",
-      photo: "",
-      location: "São Paulo, SP",
-      github: "",
-      linkedin: "",
-      bio: "Desenvolvedora apaixonada por construir interfaces modernas e APIs robustas, sempre com foco na experiência do usuário. Tem forte senso estético e gosta de trabalhar em projetos que unem design e performance.",
-      skills: ["React", "Node.js", "Python", "PostgreSQL", "TypeScript", "Tailwind CSS"],
-      exp: [
-        {
-          cargo: "Desenvolvedora Full Stack",
-          empresa: "Startup X",
-          periodo: "2023 – Atual",
-          desc: "Desenvolvimento de aplicações web completas utilizando React no front-end e Node.js no back-end, com banco de dados PostgreSQL e deploy em ambientes containerizados."
-        },
-        {
-          cargo: "Desenvolvedora Front-end",
-          empresa: "Agência Y",
-          periodo: "2021 – 2023",
-          desc: "Criação de landing pages e sistemas de gestão interna para clientes de diversos segmentos."
-        }
-      ]
-    },
-    {
-      name: "Carlos Moreira",
-      role: "Especialista em Redes",
-      photo: "",
-      location: "Rio Grande, RS",
-      github: "",
-      linkedin: "",
-      bio: "Especialista em arquitetura de redes corporativas com foco em segurança e desempenho. Tem experiência em ambientes de médio e grande porte, com expertise em firewalls, VLANs e soluções de VPN site-to-site.",
-      skills: ["pfSense", "Cisco", "VPN", "VLAN", "Switching", "WireGuard", "Zabbix"],
-      exp: [
-        {
-          cargo: "Especialista em Redes",
-          empresa: "Empresa Exemplo Ltda",
-          periodo: "2021 – Atual",
-          desc: "Projeto e manutenção de redes corporativas com switches gerenciáveis, implementação de VLANs, políticas de QoS e firewall pfSense para controle de acesso."
-        },
-        {
-          cargo: "Técnico de Redes",
-          empresa: "ISP Regional",
-          periodo: "2018 – 2021",
-          desc: "Configuração e troubleshooting de links de internet, roteamento BGP e suporte a clientes corporativos."
-        }
-      ]
-    },
-    {
-      name: "Ana Ribeiro",
-      role: "Analista de Segurança",
-      photo: "",
-      location: "Curitiba, PR",
-      github: "",
-      linkedin: "",
-      bio: "Profissional de cybersecurity com foco em análise de vulnerabilidades, monitoramento de ameaças e implementação de políticas de segurança da informação. Acredita que a segurança deve ser parte do processo desde o início — não um complemento.",
-      skills: ["Pentest", "SIEM", "ISO 27001", "OWASP", "Nmap", "Metasploit", "Python"],
-      exp: [
-        {
-          cargo: "Analista de Segurança",
-          empresa: "Empresa Exemplo Ltda",
-          periodo: "2022 – Atual",
-          desc: "Realização de testes de penetração internos, análise de logs com ferramentas SIEM e criação de relatórios de conformidade com ISO 27001."
-        },
-        {
-          cargo: "Analista de SOC Jr.",
-          empresa: "Consultoria Z",
-          periodo: "2020 – 2022",
-          desc: "Monitoramento de eventos de segurança, resposta a incidentes e triagem de alertas em ambiente 24/7."
-        }
-      ]
-    }
-  ];
-
-  const modal      = document.getElementById('team-modal');
-  const btnClose   = document.getElementById('team-modal-close');
-  const tmPhoto    = document.getElementById('tm-photo');
-  const tmPhotoImg = document.getElementById('tm-photo-img');
-  const tmPhotoIcon= document.getElementById('tm-photo-icon');
-  const tmPhotoHint= document.getElementById('tm-photo-hint');
-  const tmName     = document.getElementById('tm-name');
-  const tmRole     = document.getElementById('tm-role');
-  const tmLocText  = document.getElementById('tm-location-text');
-  const tmBody     = document.getElementById('tm-body');
-
-  const tmSocials  = document.getElementById('tm-socials');
-
-  function buildBody(m){
-    let expHTML = m.exp.map(e => `
-      <div class="team-modal-titem">
-        <div class="team-modal-tcargo">${e.cargo}</div>
-        <div class="team-modal-tempresa"><i class="fas fa-building"></i>${e.empresa}</div>
-        <span class="team-modal-tperiodo">${e.periodo}</span>
-        <div class="team-modal-tdesc">${e.desc}</div>
-      </div>`).join('');
-
-    let skillsHTML = m.skills.map(s => `<span class="team-modal-skill">${s}</span>`).join('');
-
-    return `
-      <div class="team-modal-sub"><i class="fas fa-user-circle"></i> Sobre</div>
-      <div class="team-modal-bio">${m.bio}</div>
-
-      <div class="team-modal-sub"><i class="fas fa-code"></i> Competências</div>
-      <div class="team-modal-skills">${skillsHTML}</div>
-
-      <div class="team-modal-sub"><i class="fas fa-briefcase"></i> Experiência</div>
-      <div class="team-modal-timeline">${expHTML}</div>
-    `;
-  }
-
-  let _scrollY = 0;
-
-  function openModal(idx){
-    const m = MEMBERS[idx];
-    if(!m) return;
-
-    tmName.textContent     = m.name;
-    tmRole.textContent     = m.role;
-    tmLocText.textContent  = m.location;
-    tmBody.innerHTML       = buildBody(m);
-
-    // Ícones sociais no modal
-    let socialsHTML = '';
-    if(m.github)  socialsHTML += `<a href="${m.github}" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>`;
-    if(m.linkedin) socialsHTML += `<a href="${m.linkedin}" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>`;
-    tmSocials.innerHTML = socialsHTML;
-
-    // foto
-    if(m.photo){
-      tmPhotoImg.src          = m.photo;
-      tmPhotoImg.style.display= 'block';
-      tmPhotoIcon.style.display= 'none';
-      tmPhotoHint.style.display= 'none';
-    } else {
-      tmPhotoImg.style.display = 'none';
-      tmPhotoIcon.style.display= '';
-      tmPhotoHint.style.display= '';
-    }
-
-    // trava o scroll sem mover a página
-    _scrollY = window.scrollY;
-    document.body.style.position = 'fixed';
-    document.body.style.top      = `-${_scrollY}px`;
-    document.body.style.width    = '100%';
-
-    modal.classList.add('open');
-  }
-
-  function closeModal(){
-    modal.classList.remove('open');
-    // restaura posição exata do scroll
-    document.body.style.position = '';
-    document.body.style.top      = '';
-    document.body.style.width    = '';
-    window.scrollTo(0, _scrollY);
-  }
-
-  // Delegação de clique nos cards
-  document.querySelectorAll('.team-card').forEach(card => {
-    card.addEventListener('click', () => {
-      const idx = parseInt(card.dataset.member, 10);
-      openModal(idx);
-    });
-  });
-
-  btnClose.addEventListener('click', closeModal);
-  modal.addEventListener('click', e => {
-    if(e.target === modal) closeModal();
-  });
-  document.addEventListener('keydown', e => {
-    if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
-  });
-})();
+if(scrollBtn){
+  window.addEventListener('scroll', () => scrollBtn.classList.toggle('visible', window.scrollY > 500));
+  scrollBtn.addEventListener('click', e => { e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); });
+}

@@ -1,0 +1,30 @@
+<div class="team-grid">
+  {% for member in members %}
+  <div class="team-card" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00" data-member-id="{{ member.pk }}">
+    <div class="team-card-photo">
+      {% if member.foto %}
+        <img src="{{ member.foto.url }}" alt="{{ member.nome }}">
+      {% else %}
+        <i class="fas fa-user"></i>
+      {% endif %}
+    </div>
+    <div class="team-card-name">{{ member.nome }}</div>
+    <div class="team-card-role">{{ member.cargo }}</div>
+    {% if member.descricao_curta %}
+    <div class="team-card-desc">{{ member.descricao_curta }}</div>
+    {% endif %}
+    <div class="team-card-socials" onclick="event.stopPropagation()">
+      {% if member.github_url %}
+      <a href="{{ member.github_url }}" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
+      {% endif %}
+      {% if member.linkedin_url %}
+      <a href="{{ member.linkedin_url }}" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      {% endif %}
+      {% if member.portfolio_url %}
+      <a href="{{ member.portfolio_url }}" target="_blank" rel="noopener" title="Portfólio"><i class="fas fa-globe"></i></a>
+      {% endif %}
+    </div>
+    <div class="team-card-cta"><i class="fas fa-id-card"></i> {{ ui.view_profile }}</div>
+  </div>
+  {% endfor %}
+</div>
