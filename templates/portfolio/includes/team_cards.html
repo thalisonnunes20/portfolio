@@ -15,13 +15,13 @@
     {% endif %}
     <div class="team-card-socials" onclick="event.stopPropagation()">
       {% if member.github_url %}
-      <a href="{{ member.github_url }}" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
+      <a href="{{ member.github_url }}" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
       {% endif %}
       {% if member.linkedin_url %}
-      <a href="{{ member.linkedin_url }}" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="{{ member.linkedin_url }}" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
       {% endif %}
       {% if member.portfolio_url %}
-      <a href="{{ member.portfolio_url }}" target="_blank" rel="noopener" title="Portfólio"><i class="fas fa-globe"></i></a>
+      <a href="{{ member.portfolio_url }}" target="_blank" rel="noopener noreferrer" title="Portfólio"><i class="fas fa-globe"></i></a>
       {% endif %}
     </div>
     <div class="team-card-cta"><i class="fas fa-id-card"></i> {{ ui.view_profile }}</div>

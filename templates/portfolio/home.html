@@ -8,8 +8,8 @@
   <title>{{ site_config.titulo_site }}</title>
   <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" integrity="sha512-1cK78a1o+ht2JcaW6g8OXYwqpev9+6GqOkz9xmBN9iUUhIndKtxwILGWYOSibOKjLsEdjyjZvYDq/cZwNeak0w==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="{% static 'css/pages/index.css' %}">
   <link rel="stylesheet" href="{% static 'css/pages/lang_switcher.css' %}">
 </head>
@@ -29,7 +29,7 @@
     <h2>{{ site_config.popup_titulo }}</h2>
     <p>{{ site_config.popup_mensagem }}</p>
     {% if site_config.popup_url %}
-    <a href="{{ site_config.popup_url }}" target="_blank" rel="noopener" class="popup-link">
+    <a href="{{ site_config.popup_url }}" target="_blank" rel="noopener noreferrer" class="popup-link">
       <i class="fas fa-arrow-right"></i> {{ site_config.popup_url_label|default:site_config.popup_url }}
     </a>
     {% endif %}
@@ -61,10 +61,10 @@
     </p>
     <div class="social-icons" data-aos="fade-up" data-aos-delay="400">
       {% if site_config.github_url %}
-      <a href="{{ site_config.github_url }}" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
+      <a href="{{ site_config.github_url }}" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
       {% endif %}
       {% if site_config.linkedin_url %}
-      <a href="{{ site_config.linkedin_url }}" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="{{ site_config.linkedin_url }}" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
       {% endif %}
       {% if site_config.email %}
       <a href="mailto:{{ site_config.email }}" title="Email"><i class="fas fa-envelope"></i></a>
@@ -145,7 +145,7 @@
 </a>
 
 {{ js_i18n|json_script:"portfolio-i18n" }}
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha512-A7AYk1fGKX6S2SsHywmPkrnzTZHrgiVT7GcQkLGDe2ev0aWb8zejytzS8wjo7PGEXKqJOrjQ4oORtnimIRZBtw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="{% static 'js/pages/index.js' %}?v=2"></script>
 </body>
 </html>

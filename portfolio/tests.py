@@ -547,3 +547,30 @@ class PortfolioViewsAndModelsTests(TestCase):
                 gal_clone.delete()
                 self.assertFalse(second_path.exists())
 
+    def test_security_hardening_dotfiles_cookies_and_settings(self):
+        from django.conf import settings
+
+        self.assertTrue(settings.SESSION_COOKIE_HTTPONLY)
+        self.assertTrue(settings.SECURE_CONTENT_TYPE_NOSNIFF)
+        self.assertEqual(settings.FILE_UPLOAD_PERMISSIONS, 0o644)
+
+        lang_resp = self.client.get('/idioma/en/?next=/')
+        self.assertEqual(lang_resp.status_code, 302)
+        lang_cookie = lang_resp.cookies['site_lang']
+        self.assertEqual(lang_cookie.value, 'en')
+        self.assertTrue(lang_cookie['httponly'])
+        self.assertEqual(lang_cookie['samesite'], 'Lax')
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            v2 = Path(tmpdir) / 'v2'
+            (v2 / '.git').mkdir(parents=True)
+            (v2 / '.env').write_text('SECRET=123', encoding='utf-8')
+            (v2 / '.git' / 'config').write_text('[core]', encoding='utf-8')
+            (v2 / 'index.html').write_text('<h1>OK</h1>', encoding='utf-8')
+
+            with override_settings(LEGACY_VERSIONS_ROOT=Path(tmpdir)):
+                self.assertEqual(self.client.get('/versoes/v2/').status_code, 200)
+                self.assertEqual(self.client.get('/versoes/v2/.env').status_code, 404)
+                self.assertEqual(self.client.get('/versoes/v2/.git/config').status_code, 404)
+
+

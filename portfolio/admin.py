@@ -267,7 +267,7 @@ class ProjectAdmin(admin.ModelAdmin):
     @admin.display(description='URL no site', ordering='slug')
     def url_direta(self, obj: Project) -> str:
         url = obj.get_absolute_url()
-        return format_html('<a href="{}" target="_blank" rel="noopener">{}</a>', url, url)
+        return format_html('<a href="{}" target="_blank" rel="noopener noreferrer">{}</a>', url, url)
 
 
 @admin.register(CustomPage)
@@ -296,7 +296,7 @@ class CustomPageAdmin(admin.ModelAdmin):
     @admin.display(description='URL no site', ordering='slug')
     def url_direta(self, obj: CustomPage) -> str:
         url = obj.get_absolute_url()
-        return format_html('<a href="{}" target="_blank" rel="noopener">{}</a>', url, url)
+        return format_html('<a href="{}" target="_blank" rel="noopener noreferrer">{}</a>', url, url)
 
 
 class AboutHeaderTagInline(admin.TabularInline):

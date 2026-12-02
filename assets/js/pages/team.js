@@ -94,9 +94,9 @@
     tmBody.innerHTML = buildBody(m);
 
     let socialsHTML = '';
-    if (m.github) socialsHTML += `<a href="${esc(m.github)}" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>`;
-    if (m.linkedin) socialsHTML += `<a href="${esc(m.linkedin)}" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin"></i></a>`;
-    if (m.portfolio) socialsHTML += `<a href="${esc(m.portfolio)}" target="_blank" rel="noopener" title="Portfólio"><i class="fas fa-globe"></i></a>`;
+    if (m.github) socialsHTML += `<a href="${esc(m.github)}" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>`;
+    if (m.linkedin) socialsHTML += `<a href="${esc(m.linkedin)}" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>`;
+    if (m.portfolio) socialsHTML += `<a href="${esc(m.portfolio)}" target="_blank" rel="noopener noreferrer" title="Portfólio"><i class="fas fa-globe"></i></a>`;
     tmSocials.innerHTML = socialsHTML;
 
     if (m.photo) {

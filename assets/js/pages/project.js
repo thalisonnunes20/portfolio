@@ -65,53 +65,78 @@ document.addEventListener('DOMContentLoaded', function() {
         ghViewProfile: i18n.ghViewProfile || 'Ver perfil no GitHub',
     };
 
+    function esc(value) {
+        return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     const user = typeof SEU_USUARIO !== 'undefined' ? SEU_USUARIO : '';
     const repo = typeof SEU_REPOSITORIO !== 'undefined' ? SEU_REPOSITORIO : '';
 
     if (!user || !repo) {
-        card.innerHTML = `<div style="text-align:center;"><i class="fab fa-github" style="font-size:3rem;color:#8b949e;"></i><p style="color:#8b949e;margin-top:15px;">${T.ghConfigMissing}</p></div>`;
+        card.innerHTML = `<div style="text-align:center;"><i class="fab fa-github" style="font-size:3rem;color:#8b949e;"></i><p style="color:#8b949e;margin-top:15px;">${esc(T.ghConfigMissing)}</p></div>`;
         link.href = "https://github.com"; btnText.textContent = T.ghVisit; return;
     }
 
-    fetch(`https://api.github.com/repos/${user}/${repo}`)
+    const safeUser = encodeURIComponent(user);
+    const safeRepo = encodeURIComponent(repo);
+    const fallbackRepoUrl = `https://github.com/${safeUser}/${safeRepo}`;
+
+    fetch(`https://api.github.com/repos/${safeUser}/${safeRepo}`)
         .then(r => {
             if (!r.ok) throw new Error(`HTTP ${r.status}`);
             return r.json();
         })
         .then(dados => {
             if (dados.message) throw new Error(dados.message);
+            const repoName = esc(dados.name || repo);
+            const repoDesc = esc(dados.description || T.ghNoDesc);
+            const starsCount = Number(dados.stargazers_count) || 0;
+            const forksCount = Number(dados.forks_count) || 0;
+            const sizeMb = dados.size ? (Number(dados.size) / 1024).toFixed(1) : '0';
+            const updatedStr = dados.updated_at
+                ? new Date(dados.updated_at).toLocaleDateString(document.documentElement.lang || 'pt-BR')
+                : '';
+            const repoHtmlUrl = (typeof dados.html_url === 'string' && dados.html_url.startsWith('https://github.com/'))
+                ? dados.html_url
+                : fallbackRepoUrl;
+
             card.innerHTML = `
                 <div style="text-align:left;">
-                    <h4 style="color:#f0f6fc;margin-bottom:10px;">${dados.name || repo}</h4>
-                    <p style="color:#8b949e;margin-bottom:15px;">${dados.description || T.ghNoDesc}</p>
+                    <h4 style="color:#f0f6fc;margin-bottom:10px;">${repoName}</h4>
+                    <p style="color:#8b949e;margin-bottom:15px;">${repoDesc}</p>
                     <div style="display:flex;gap:20px;margin-top:20px;">
                         <div style="text-align:center;">
-                            <div style="color:#f0f6fc;font-size:1.5rem;font-weight:bold;">${dados.stargazers_count || '0'}</div>
+                            <div style="color:#f0f6fc;font-size:1.5rem;font-weight:bold;">${starsCount}</div>
                             <div style="color:#8b949e;font-size:0.9rem;"><i class="fas fa-star"></i> Stars</div>
                         </div>
                         <div style="text-align:center;">
-                            <div style="color:#f0f6fc;font-size:1.5rem;font-weight:bold;">${dados.forks_count || '0'}</div>
+                            <div style="color:#f0f6fc;font-size:1.5rem;font-weight:bold;">${forksCount}</div>
                             <div style="color:#8b949e;font-size:0.9rem;"><i class="fas fa-code-branch"></i> Forks</div>
                         </div>
                         <div style="text-align:center;">
-                            <div style="color:#f0f6fc;font-size:1.5rem;font-weight:bold;">${dados.size ? (dados.size/1024).toFixed(1) : '0'} MB</div>
-                            <div style="color:#8b949e;font-size:0.9rem;"><i class="fas fa-database"></i> ${T.ghSize}</div>
+                            <div style="color:#f0f6fc;font-size:1.5rem;font-weight:bold;">${esc(sizeMb)} MB</div>
+                            <div style="color:#8b949e;font-size:0.9rem;"><i class="fas fa-database"></i> ${esc(T.ghSize)}</div>
                         </div>
                     </div>
                     <div style="margin-top:20px;padding-top:15px;border-top:1px solid #30363d;">
-                        <small style="color:#8b949e;"><i class="far fa-clock"></i> ${T.ghLastUpdate} ${new Date(dados.updated_at).toLocaleDateString(document.documentElement.lang || 'pt-BR')}</small>
+                        <small style="color:#8b949e;"><i class="far fa-clock"></i> ${esc(T.ghLastUpdate)} ${esc(updatedStr)}</small>
                     </div>
                 </div>`;
-            link.href = dados.html_url || `https://github.com/${user}/${repo}`;
+            link.href = repoHtmlUrl;
             btnText.textContent = `${T.ghViewPrefix} ${dados.name || repo}`;
         })
         .catch(err => {
             const isRateLimit = err.message && err.message.toLowerCase().includes('rate limit');
             const msg = isRateLimit
-                ? T.ghRateLimit
-                : `<strong>${repo}</strong> ${T.ghNotFoundSuffix}`;
+                ? esc(T.ghRateLimit)
+                : `<strong>${esc(repo)}</strong> ${esc(T.ghNotFoundSuffix)}`;
             card.innerHTML = `<div style="text-align:center;"><i class="fab fa-github" style="font-size:3rem;color:#8b949e;"></i><p style="color:#8b949e;margin-top:15px;">${msg}</p></div>`;
-            link.href = `https://github.com/${user}`;
+            link.href = `https://github.com/${safeUser}`;
             btnText.textContent = T.ghViewProfile;
         });
 });

@@ -36,10 +36,15 @@ if not User.objects.filter(username=username).exists():
 "
 fi
 
-chmod -R a+rX "${DJANGO_MEDIA_ROOT:-/app/media}" 2>/dev/null || true
+chown -R www-data:www-data "$(dirname "${DJANGO_DB_PATH:-/app/data/db.sqlite3}")" \
+                           "${DJANGO_MEDIA_ROOT:-/app/media}" 2>/dev/null || true
+chmod -R u+rwX,g+rX,o+rX "${DJANGO_MEDIA_ROOT:-/app/media}" 2>/dev/null || true
+chmod -R a+rX "${DJANGO_LEGACY_VERSIONS_ROOT:-/app/legacy_versions}" 2>/dev/null || true
 
 gunicorn config.wsgi:application \
     --bind 127.0.0.1:8000 \
+    --user www-data \
+    --group www-data \
     --workers "${GUNICORN_WORKERS:-2}" \
     --threads "${GUNICORN_THREADS:-4}" \
     --timeout 120 \

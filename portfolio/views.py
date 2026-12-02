@@ -79,7 +79,14 @@ def set_language(request, lang: str):
         next_url = '/'
 
     response = redirect(next_url)
-    response.set_cookie('site_lang', chosen, max_age=365 * 24 * 60 * 60, samesite='Lax')
+    response.set_cookie(
+        'site_lang',
+        chosen,
+        max_age=365 * 24 * 60 * 60,
+        httponly=True,
+        secure=request.is_secure() or settings.SESSION_COOKIE_SECURE,
+        samesite='Lax',
+    )
     return response
 
 
@@ -414,7 +421,8 @@ def _is_within_dir(base_dir: Path, target: Path) -> bool:
 def _resolve_legacy_file(version_dir: Path, subpath: str) -> tuple[Path | None, int]:
     """Resolve um caminho dentro de legacy_versions/<versao>/ imitando try_files."""
     clean = subpath.strip('/')
-    if '..' in Path(clean).parts:
+    parts = Path(clean).parts
+    if any(part == '..' or part.startswith('.') for part in parts):
         return None, 404
 
     if not clean:
