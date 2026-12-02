@@ -357,7 +357,7 @@ footer{text-align:center;padding:40px 20px;color:#64748b;border-top:1px solid #1
 }
 .team-card:hover .team-card-cta{opacity:1;transform:translateY(0)}
 .team-card-socials{
-  display:flex;gap:10px;margin-top:4px;
+  display:flex;gap:10px;margin-top:auto;
 }
 .team-card-socials a{
   display:inline-flex;align-items:center;justify-content:center;

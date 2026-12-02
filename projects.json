@@ -260,5 +260,44 @@
     "imagem": "assets/images/homarr.jpg",
     "url": "/homarr",
     "alt": "Homarr"
+  },
+  {
+    "nome": "McArchive",
+    "descricao": "MCArchive é uma plataforma dedicada à preservação de mods, modpacks e arquivos históricos de Minecraft. O projeto reúne downloads que perderam seus espelhos oficiais ao longo dos anos, garantindo que conteúdos clássicos da comunidade continuem acessíveis para jogadores, servidores e entusiastas.",
+    "tags": [
+      "Minecraft",
+      "Django",
+      "Mods",
+      "Archive"
+    ],
+    "imagem": "assets/images/mcarchive.jpg",
+    "url": "/mcarchive",
+    "alt": "McArchive"
+  },
+  {
+    "nome": "API Leilão de Serviços",
+    "descricao": "A API de Leilão de Serviços é uma plataforma projetada para conectar clientes e prestadores de serviço através de um sistema dinâmico de lances. Clientes publicam necessidades de serviços, e profissionais competem oferecendo os melhores orçamentos, promovendo um ecossistema justo e competitivo.",
+    "tags": [
+      "Leilão",
+      "Django",
+      "API",
+      "Serviços"
+    ],
+    "imagem": "assets/images/apileilao0.png",
+    "url": "/leilao-api",
+    "alt": "leilao-api"
+  },
+  {
+    "nome": "Aplicativo Sharkord para Windows",
+    "descricao": "Aplicativo dedicado para sistema operacional Windows 10 e 11 para Sharkord.",
+    "tags": [
+      "Sharkord",
+      "Windows",
+      "Aplicativo",
+      "NodeJS"
+    ],
+    "imagem": "assets/images/app-sharkord1.png",
+    "url": "/app-sharkord",
+    "alt": "app-sharkord"
   }
 ]

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCArchive</title>
+<link rel="icon" type="/image/svg+xml" href="/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/assets/css/pages/project.css">
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<a href="/" class="home-btn" title="Voltar ao Portfólio"><i class="fas fa-home"></i></a>
+
+<header>
+  <h1 data-aos="fade-up">MCArchive</h1>
+  <p data-aos="fade-up" data-aos-delay="200" style="color:#94a3b8;font-size:1.2rem">
+    Minecraft • Arquivamento • Mods Antigos • Preservação Digital
+  </p>
+</header>
+
+<main>
+  <div class="content-desktop">
+    <div class="image-container" data-aos="fade-up">
+      <img src="/assets/images/mcarchive.jpg" alt="MCArchive">
+    </div>
+
+    <div class="description-container" data-aos="fade-up" data-aos-delay="200">
+      <h2>Descrição</h2>
+
+      <p>
+        O MCArchive é uma plataforma criada para preservar mods, modpacks e arquivos históricos da comunidade Minecraft que deixaram de possuir espelhos oficiais para download. O projeto surgiu da necessidade de manter acessíveis conteúdos importantes que foram perdidos ao longo dos anos devido ao encerramento de sites, remoção de links ou abandono dos projetos originais.
+      </p>
+
+      <div class="descricao-detalhada">
+
+          <h3>Preservação de Conteúdo</h3>
+          <ul>
+              <li>Arquivamento de mods clássicos que não possuem mais distribuição oficial.</li>
+              <li>Preservação de versões históricas de projetos importantes da comunidade.</li>
+              <li>Centralização de downloads em uma única plataforma organizada.</li>
+              <li>Disponibilização de arquivos raros difíceis de encontrar atualmente.</li>
+              <li>Redução da dependência de links externos que frequentemente desaparecem.</li>
+          </ul>
+
+          <h3>Catálogo Inteligente</h3>
+          <ul>
+              <li>Organização dos mods por categoria, versão e compatibilidade.</li>
+              <li>Página individual para cada mod com descrição e informações técnicas.</li>
+              <li>Sistema de busca rápida para localizar conteúdos específicos.</li>
+              <li>Interface moderna focada na facilidade de navegação.</li>
+              <li>Compatibilidade com desktop, tablets e dispositivos móveis.</li>
+          </ul>
+
+          <h3>Painel Administrativo</h3>
+          <ul>
+              <li>Gerenciamento completo através do Django Admin.</li>
+              <li>Adição de novos mods sem necessidade de editar código.</li>
+              <li>Cadastro simplificado de versões e arquivos.</li>
+              <li>Atualização dinâmica do catálogo exibido no frontend.</li>
+              <li>Controle centralizado do conteúdo disponibilizado no site.</li>
+          </ul>
+
+          <h3>Tecnologias Utilizadas</h3>
+          <ul>
+              <li>Backend desenvolvido com Django.</li>
+              <li>Banco de dados PostgreSQL.</li>
+              <li>Frontend responsivo com HTML, CSS e JavaScript.</li>
+              <li>Hospedagem Linux com proxy reverso e HTTPS.</li>
+              <li>Estrutura preparada para crescimento contínuo do acervo.</li>
+          </ul>
+
+          <div style="margin-top: 20px; margin-bottom: 8px; text-align: center;">
+            <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 8px;">Link para acessar o projeto:</p>
+              <a href="https://mcarchive.tsnunes.com.br" target="_blank" style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 8px;
+                  color: #38bdf8;
+                  text-decoration: none;
+                  font-size: 0.95rem;
+                  font-weight: 600;
+                  border: 1px solid #38bdf830;
+                  padding: 8px 16px;
+                  border-radius: 6px;
+                  transition: background 0.2s, border-color 0.2s;">
+                  <i class="fas fa-globe"></i>
+                  MCArchive
+              </a>
+          </div>
+
+          <div style="margin-top: 20px;">
+              <span class="badge">Minecraft</span>
+              <span class="badge">MCArchive</span>
+              <span class="badge">Django</span>
+              <span class="badge">PostgreSQL</span>
+              <span class="badge">Mods</span>
+              <span class="badge">Arquivamento</span>
+              <span class="badge">Preservação Digital</span>
+              <span class="badge">Open Source</span>
+          </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="documentacao-tabs" data-aos="fade-up" data-aos-delay="300">
+      <h2>Documentação</h2>
+
+      <div class="tabs-header">
+          <button class="tab-btn active" data-tab="github">Visualização GitHub</button>
+          <button class="tab-btn" data-tab="galeria">Galeria do Projeto</button>
+          <button class="tab-btn" data-tab="recursos">Recursos Técnicos</button>
+      </div>
+
+      <div class="tabs-content-container">
+
+          <div class="tab-content active" id="tab-github">
+              <div class="github-embed">
+                  <h3 style="color: #f8fafc; margin-bottom: 20px;">
+                      <i class="fab fa-github"></i> Projeto no GitHub
+                  </h3>
+
+                  <div id="github-card" style="
+                      background: #0d1117;
+                      border-radius: 12px;
+                      padding: 25px;
+                      border: 1px solid #30363d;
+                      margin-bottom: 20px;">
+
+                      <div id="github-content" style="text-align: center; padding: 20px 0;">
+                          <div class="loading-spinner" style="font-size: 2rem; color: #38bdf8;">
+                              <i class="fas fa-spinner fa-spin"></i>
+                          </div>
+                          <p style="color: #8b949e; margin-top: 10px;">
+                              Carregando informações do GitHub...
+                          </p>
+                      </div>
+
+                  </div>
+
+                  <div style="text-align: center;">
+                      <a id="github-link" href="#" target="_blank" style="
+                          display: inline-flex;
+                          align-items: center;
+                          gap: 10px;
+                          background: #238636;
+                          color: white;
+                          padding: 12px 25px;
+                          border-radius: 8px;
+                          text-decoration: none;
+                          font-weight: 600;">
+
+                          <i class="fab fa-github"></i>
+                          <span id="btn-text">Abrir no GitHub</span>
+
+                      </a>
+                  </div>
+
+              </div>
+          </div>
+
+          <div class="tab-content" id="tab-galeria">
+
+              <p style="text-align:center;">
+                  Capturas de tela e exemplos do acervo disponível no MCArchive.
+              </p>
+
+              <div class="galeria-projeto">
+
+                  <div class="galeria-item">
+                      <img src="/assets/images/mcarchive.jpg" alt="Página Inicial">
+                      <div class="galeria-descricao">
+                          <strong>Página Inicial</strong><br>
+                          Catálogo principal de mods preservados.
+                      </div>
+                  </div>
+
+                  <div class="galeria-item">
+                      <img src="/assets/images/mcarchive-mod.jpg" alt="Página de Mod">
+                      <div class="galeria-descricao">
+                          <strong>Página do Mod</strong><br>
+                          Informações detalhadas e download do arquivo.
+                      </div>
+                  </div>
+
+                  <div class="galeria-item">
+                      <img src="/assets/images/mcarchive-admin.jpg" alt="Admin">
+                      <div class="galeria-descricao">
+                          <strong>Painel Administrativo</strong><br>
+                          Gerenciamento completo através do Django Admin.
+                      </div>
+                  </div>
+
+              </div>
+
+          </div>
+
+          <div class="tab-content" id="tab-recursos">
+
+              <h3>Recursos Técnicos do Projeto</h3>
+
+              <ul>
+                  <li><strong>Framework:</strong> Django</li>
+                  <li><strong>Banco de Dados:</strong> PostgreSQL</li>
+                  <li><strong>Uploads:</strong> Gerenciamento de arquivos pelo Django Admin</li>
+                  <li><strong>Frontend:</strong> HTML, CSS e JavaScript responsivo</li>
+                  <li><strong>Hospedagem:</strong> Linux com Nginx Reverse Proxy</li>
+                  <li><strong>HTTPS:</strong> SSL/TLS configurado para acesso seguro</li>
+                  <li><strong>Objetivo:</strong> Preservação de mods e arquivos históricos do Minecraft</li>
+              </ul>
+
+              <div style="margin-top:20px;">
+                  <span class="badge">Django</span>
+                  <span class="badge">Python</span>
+                  <span class="badge">PostgreSQL</span>
+                  <span class="badge">Nginx</span>
+                  <span class="badge">Minecraft</span>
+                  <span class="badge">Archive</span>
+                  <span class="badge">Mods</span>
+                  <span class="badge">Preservation</span>
+              </div>
+
+              <div class="github-note">
+                  <strong>Nota:</strong> O MCArchive foi criado com o objetivo de preservar parte da história da comunidade Minecraft. Muitos mods clássicos deixaram de possuir distribuição oficial ao longo dos anos, tornando versões antigas praticamente impossíveis de encontrar. O projeto atua como um repositório centralizado para manter esse conteúdo acessível às futuras gerações de jogadores, modders e pesquisadores da comunidade.
+              </div>
+
+          </div>
+
+      </div>
+  </div>
+
+</main>
+
+<div class="modal-galeria" id="modal-galeria">
+    <span class="modal-fechar" id="modal-fechar">
+        <i class="fas fa-times"></i>
+    </span>
+
+    <button class="modal-nav modal-prev" id="modal-prev">
+        <i class="fas fa-chevron-left"></i>
+    </button>
+
+    <button class="modal-nav modal-next" id="modal-next">
+        <i class="fas fa-chevron-right"></i>
+    </button>
+
+    <div class="modal-imagem-container">
+        <img class="modal-imagem" id="modal-imagem" src="" alt="Imagem ampliada">
+    </div>
+</div>
+
+<a href="#" class="scroll-to-top" title="Voltar ao Topo">
+    <i class="fas fa-arrow-up"></i>
+</a>
+
+<footer>© 2026 - Thalison Nunes</footer>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+const SEU_USUARIO = "thalisonnunes20";
+const SEU_REPOSITORIO = "mcarchive";
+</script>
+
+<script src="/assets/js/pages/project.js"></script>
+
+</body>
+</html>
