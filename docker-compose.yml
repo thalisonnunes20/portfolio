@@ -1,6 +1,6 @@
 services:
   portfolio:
-    image: ghcr.io/thalisonnunes20/portfolio:${IMAGE_TAG:-upgrade-for-django}
+    image: ghcr.io/thalisonnunes20/portfolio:${IMAGE_TAG:-latest}
     build: .
     container_name: portfolio
     restart: unless-stopped
