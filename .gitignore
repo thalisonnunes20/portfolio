@@ -1,0 +1,38 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*.pyo
+*$py.class
+.venv/
+venv/
+env/
+staticfiles/
+
+# Banco de dados local e arquivos auxiliares SQLite
+db.sqlite3
+db.sqlite3-journal
+db.sqlite3-wal
+db.sqlite3-shm
+*.sqlite3
+
+# Dados de runtime e uploads (montados via volume no Docker)
+media/
+data/
+legacy_versions/
+
+# Segredos / variaveis de ambiente locais (mantem apenas .env.example)
+.env
+.env.*
+!.env.example
+
+# Logs, backups e temporarios
+*.log
+*.bak
+*.tmp
+*.swp
+
+# IDEs e SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -118,13 +118,27 @@ AOS.init({ duration: 1000, once: false, offset: 100 });
 
 // ===================== SISTEMA DE PESQUISA =====================
 (function () {
-  const PROJECTS_JSON = 'projects.json';
+  const PROJECTS_JSON = '/projects.json';
   const grid       = document.getElementById('projectsGrid');
   const input      = document.getElementById('searchInput');
   const clearBtn   = document.getElementById('searchClear');
   const meta       = document.getElementById('searchMeta');
   const emptyState = document.getElementById('emptyState');
   const emptyReset = document.getElementById('emptyReset');
+
+  let i18n = {};
+  const i18nEl = document.getElementById('portfolio-i18n');
+  if (i18nEl) {
+    try { i18n = JSON.parse(i18nEl.textContent || '{}'); } catch (e) {}
+  }
+  const T = {
+    cardLearnMore: i18n.cardLearnMore || 'Saber mais',
+    metaAllSuffix: i18n.metaAllSuffix || 'projetos no portfólio',
+    metaNonePrefix: i18n.metaNonePrefix || 'Nenhum resultado para',
+    metaFoundMiddle: i18n.metaFoundMiddle || 'de',
+    metaFoundSuffix: i18n.metaFoundSuffix || 'projetos encontrados',
+    loadErrorPrefix: i18n.loadErrorPrefix || 'Erro ao carregar projetos:',
+  };
 
   let allProjects  = [];
   let debounceTimer;
@@ -139,16 +153,19 @@ AOS.init({ duration: 1000, once: false, offset: 100 });
   // ── Cria um card (começa invisível) ─────────────────────────
   function buildCard(p) {
     const tags = p.tags.map(t => '<span class="tech-tag">' + esc(t) + '</span>').join('');
+    const imgHtml = p.imagem
+      ? '<img src="' + esc(p.imagem) + '" alt="' + esc(p.alt || p.nome) + '" loading="lazy">'
+      : '';
     const div  = document.createElement('div');
     div.className = 'card card-appear';
     div.innerHTML =
       '<a href="' + esc(p.url) + '" class="card-link">' +
-        '<img src="' + esc(p.imagem) + '" alt="' + esc(p.alt || p.nome) + '" loading="lazy">' +
+        imgHtml +
         '<div class="content">' +
           '<h3>' + esc(p.nome) + '</h3>' +
           '<p>' + esc(p.descricao) + '</p>' +
           '<div class="tech-tags">' + tags + '</div>' +
-          '<div class="btn-saber-mais">Saber mais <i class="fas fa-arrow-right"></i></div>' +
+          '<div class="btn-saber-mais">' + esc(T.cardLearnMore) + ' <i class="fas fa-arrow-right"></i></div>' +
         '</div>' +
       '</a>';
     return div;
@@ -183,11 +200,11 @@ AOS.init({ duration: 1000, once: false, offset: 100 });
   // ── Contador de resultados ───────────────────────────────────
   function updateMeta(found, total) {
     if (!input.value.trim()) {
-      meta.innerHTML = '<span>' + total + '</span> projetos no portfólio';
+      meta.innerHTML = '<span>' + total + '</span> ' + esc(T.metaAllSuffix);
     } else if (found === 0) {
-      meta.innerHTML = 'Nenhum resultado para "<span>' + esc(input.value.trim()) + '</span>"';
+      meta.innerHTML = esc(T.metaNonePrefix) + ' "<span>' + esc(input.value.trim()) + '</span>"';
     } else {
-      meta.innerHTML = '<span>' + found + '</span> de ' + total + ' projetos encontrados';
+      meta.innerHTML = '<span>' + found + '</span> ' + esc(T.metaFoundMiddle) + ' ' + total + ' ' + esc(T.metaFoundSuffix);
     }
   }
 
@@ -204,7 +221,7 @@ AOS.init({ duration: 1000, once: false, offset: 100 });
   }
 
   // ── Carrega o JSON ───────────────────────────────────────────
-  fetch(PROJECTS_JSON)
+  fetch(PROJECTS_JSON, { cache: 'no-store' })
     .then(r => {
       if (!r.ok) throw new Error('Erro ' + r.status);
       return r.json();
@@ -217,7 +234,7 @@ AOS.init({ duration: 1000, once: false, offset: 100 });
     .catch(err => {
       grid.innerHTML =
         '<p style="text-align:center;color:#ef4444;grid-column:1/-1;padding:40px 0">' +
-        'Erro ao carregar projetos: ' + esc(err.message) + '</p>';
+        esc(T.loadErrorPrefix) + ' ' + esc(err.message) + '</p>';
     });
 
   // ── Input com debounce ───────────────────────────────────────
@@ -251,6 +268,7 @@ AOS.init({ duration: 1000, once: false, offset: 100 });
 (function () {
   const overlay  = document.getElementById('testPopup');
   const closeBtn = document.getElementById('popupClose');
+  if (!overlay || !closeBtn) return;
 
   function hidePopup() {
     overlay.classList.add('hiding');

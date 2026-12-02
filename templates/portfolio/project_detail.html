@@ -1,0 +1,337 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ ui.html_lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ project.nome }}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" integrity="sha512-1cK78a1o+ht2JcaW6g8OXYwqpev9+6GqOkz9xmBN9iUUhIndKtxwILGWYOSibOKjLsEdjyjZvYDq/cZwNeak0w==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="{% static 'css/pages/project.css' %}">
+  {% if has_versions %}
+  <link rel="stylesheet" href="{% static 'css/pages/versoes.css' %}">
+  {% endif %}
+  {% if has_colaboradores or project.mostrar_link_externo and project.link_externo or project.mostrar_destaque and project.destaque_texto %}
+  <link rel="stylesheet" href="{% static 'css/pages/team.css' %}">
+  {% endif %}
+  <link rel="stylesheet" href="{% static 'css/pages/lang_switcher.css' %}">
+</head>
+<body>
+
+<!-- Canvas global de partículas -->
+<canvas id="particles-canvas"></canvas>
+
+{% include "portfolio/includes/lang_switcher.html" %}
+
+<a href="{% url 'portfolio:home' %}" class="home-btn" title="{{ ui.back_to_portfolio }}"><i class="fas fa-home"></i></a>
+
+<header>
+  <h1 data-aos="fade-up">{{ project.nome }}</h1>
+  {% if project.subtitulo %}
+  <p data-aos="fade-up" data-aos-delay="200" style="color:#94a3b8;font-size:1.2rem">
+    {{ project.subtitulo }}
+  </p>
+  {% endif %}
+</header>
+
+<main>
+  <div class="content-desktop">
+    {% if project.imagem %}
+    <div class="image-container" data-aos="fade-up">
+      <img src="{{ project.imagem.url }}" alt="{{ project.imagem_alt|default:project.nome }}">
+    </div>
+    {% endif %}
+
+    <div class="description-container" data-aos="fade-up" data-aos-delay="200">
+      <h2>{{ ui.description_heading }}</h2>
+      <p>{{ project.intro }}</p>
+
+      {% if sections or badges_descricao or project.mostrar_link_externo and project.link_externo or project.mostrar_destaque and project.destaque_texto %}
+      <div class="descricao-detalhada">
+        {% if project.mostrar_destaque and project.destaque_texto %}
+          <div class="project-callout">
+            <i class="{{ project.destaque_icone|default:'fas fa-star' }}"></i>
+            {% if project.destaque_titulo %}<strong>{{ project.destaque_titulo }}:</strong> {% endif %}{{ project.destaque_texto }}
+          </div>
+        {% endif %}
+
+        {% for section in sections %}
+          <h3>{{ section.titulo }}</h3>
+          <ul>
+            {% for item in section.itens %}
+              <li>{% if item.label %}<strong>{{ item.label }}:</strong> {% endif %}{{ item.text }}</li>
+            {% endfor %}
+          </ul>
+        {% endfor %}
+
+        {% if project.mostrar_link_externo and project.link_externo %}
+          <div class="project-external-link-wrap">
+            <p class="project-external-link-label">{{ ui.external_link_label }}</p>
+            <a href="{{ project.link_externo }}" target="_blank" rel="noopener noreferrer" class="project-external-link-btn">
+              <i class="{{ project.link_externo_icone|default:'fas fa-external-link-alt' }}"></i>
+              {{ project.link_externo_texto|default:project.nome }}
+            </a>
+          </div>
+        {% endif %}
+
+        {% if badges_descricao %}
+          <div style="margin-top: 20px;">
+            {% for badge in badges_descricao %}
+              <span class="badge">{{ badge }}</span>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if has_docs %}
+  <div class="documentacao-tabs" data-aos="fade-up" data-aos-delay="300">
+    <h2>{{ ui.documentation_heading }}</h2>
+
+    <div class="tabs-header">
+      {% if has_github %}
+      <button class="tab-btn {% if default_tab == 'github' %}active{% endif %}" data-tab="github">{{ ui.tab_github }}</button>
+      {% endif %}
+      {% if has_colaboradores %}
+      <button class="tab-btn {% if default_tab == 'colaboradores' %}active{% endif %}" data-tab="colaboradores">{{ ui.tab_collaborators }}</button>
+      {% endif %}
+      {% if has_gallery %}
+      <button class="tab-btn {% if default_tab == 'galeria' %}active{% endif %}" data-tab="galeria">{{ ui.tab_gallery }}</button>
+      {% endif %}
+      {% if has_resources %}
+      <button class="tab-btn {% if default_tab == 'recursos' %}active{% endif %}" data-tab="recursos">{{ ui.tab_resources }}</button>
+      {% endif %}
+      {% for extra in extra_tabs %}
+      <button class="tab-btn {% if default_tab == extra.slug_aba %}active{% endif %}" data-tab="{{ extra.slug_aba }}">{{ extra.titulo_aba }}</button>
+      {% endfor %}
+      {% if has_versions %}
+      <button class="tab-btn {% if default_tab == 'versoes' %}active{% endif %}" data-tab="versoes">{{ ui.tab_versions }}</button>
+      {% endif %}
+    </div>
+
+    <div class="tabs-content-container">
+      {% if has_github %}
+      <div class="tab-content {% if default_tab == 'github' %}active{% endif %}" id="tab-github">
+        <div class="github-embed">
+          <h3 style="color: #f8fafc; margin-bottom: 20px;">
+            <i class="fab fa-github"></i> {{ ui.github_project_title }}
+          </h3>
+          <div id="github-card" style="
+              background: #0d1117;
+              border-radius: 12px;
+              padding: 25px;
+              border: 1px solid #30363d;
+              margin-bottom: 20px;">
+            <div id="github-content" style="text-align: center; padding: 20px 0;">
+              <div class="loading-spinner" style="font-size: 2rem; color: #38bdf8;">
+                <i class="fas fa-spinner fa-spin"></i>
+              </div>
+              <p style="color: #8b949e; margin-top: 10px;">{{ ui.github_loading }}</p>
+            </div>
+          </div>
+          <div style="text-align: center;">
+            <a id="github-link" href="#" target="_blank" rel="noopener noreferrer" style="
+                display: inline-flex; align-items: center; gap: 10px;
+                background: #238636; color: white;
+                padding: 12px 25px; border-radius: 8px;
+                text-decoration: none; font-weight: 600;
+                transition: background 0.3s;">
+              <i class="fab fa-github"></i>
+              <span id="btn-text">{{ ui.github_open }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if has_colaboradores %}
+      <div class="tab-content {% if default_tab == 'colaboradores' %}active{% endif %}" id="tab-colaboradores">
+        <h3 style="color: #f8fafc; margin-bottom: 20px;">
+          <i class="fas fa-users"></i> {{ ui.collaborators_title }}
+        </h3>
+        {% include "portfolio/includes/team_cards.html" with members=colaboradores %}
+      </div>
+      {% endif %}
+
+      {% if has_gallery %}
+      <div class="tab-content {% if default_tab == 'galeria' %}active{% endif %}" id="tab-galeria">
+        <p style="text-align: center;">{{ project.galeria_intro|default:ui.gallery_default_intro }}</p>
+        <div class="galeria-projeto">
+          {% for img in gallery_images %}
+          <div class="galeria-item">
+            <img src="{{ img.imagem.url }}" alt="{{ img.alt|default:img.titulo|default:project.nome }}" loading="lazy">
+            {% if img.titulo or img.descricao %}
+            <div class="galeria-descricao">
+              {% if img.titulo %}<strong>{{ img.titulo }}</strong><br>{% endif %}
+              {{ img.descricao }}
+            </div>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if has_resources %}
+      <div class="tab-content {% if default_tab == 'recursos' %}active{% endif %}" id="tab-recursos">
+        <h3>{{ project.recursos_titulo|default:ui.resources_default_title }}</h3>
+        {% if tech_resources %}
+        <ul>
+          {% for item in tech_resources %}
+          <li><strong>{{ item.rotulo }}:</strong> {{ item.valor }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+        {% if badges_recursos %}
+        <div style="margin-top: 20px;">
+          {% for badge in badges_recursos %}
+          <span class="badge">{{ badge }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if project.nota_tecnica %}
+        <div class="github-note">
+          <strong>{{ ui.note_label }}</strong> {{ project.nota_tecnica }}
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      {% for extra in extra_tabs %}
+      <div class="tab-content {% if default_tab == extra.slug_aba %}active{% endif %}" id="tab-{{ extra.slug_aba }}">
+        {% if extra.titulo_conteudo %}
+        <h3>{{ extra.titulo_conteudo }}</h3>
+        {% endif %}
+        {% if extra.itens %}
+        <ul>
+          {% for item in extra.itens %}
+          <li>{% if item.label %}<strong>{{ item.label }}:</strong> {% endif %}{{ item.text }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if extra.badges %}
+        <div style="margin-top: 20px;">
+          {% for badge in extra.badges %}
+          <span class="badge">{{ badge }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+
+      {% if has_versions %}
+      <div class="tab-content {% if default_tab == 'versoes' %}active{% endif %}" id="tab-versoes">
+        <h3 style="color:#f8fafc; margin-bottom:6px; text-align:center;">{{ ui.versions_title }}</h3>
+        <p style="color:#94a3b8; text-align:center; margin-bottom:28px; font-size:0.95rem;">
+          {{ ui.versions_subtitle }}
+        </p>
+
+        <div class="versoes-timeline">
+          {% for v in versions %}
+            {% if not forloop.first %}
+            <div class="versao-connector">
+              <div class="versao-connector-line"></div>
+            </div>
+            {% endif %}
+
+            <div class="versao-card {% if v.is_atual %}versao-atual{% endif %}">
+              {% if v.is_atual %}
+              <div class="versao-badge">{{ ui.version_current }}</div>
+              {% endif %}
+              <div class="versao-info">
+                <div class="versao-header">
+                  <span class="versao-tag" {% if not v.is_atual %}style="background:#334155; color:#94a3b8;"{% endif %}>{{ v.tag }}</span>
+                  {% if v.data %}<span class="versao-data">{{ v.data }}</span>{% endif %}
+                </div>
+                <h4 class="versao-titulo">{{ v.titulo }}</h4>
+                {% if v.descricao %}<p class="versao-desc">{{ v.descricao }}</p>{% endif %}
+
+                {% if v.badges %}
+                <div style="margin-top:12px;">
+                  {% for badge in v.badges %}
+                  <span class="badge">{{ badge }}</span>
+                  {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if v.target_url %}
+                <div class="versao-preview-wrap">
+                  <div class="versao-preview-header">
+                    <span class="versao-preview-dot" style="background:#ff5f57"></span>
+                    <span class="versao-preview-dot" style="background:#ffbd2e"></span>
+                    <span class="versao-preview-dot" style="background:#28ca41"></span>
+                    <span class="versao-preview-url">{{ v.display_label }}</span>
+                  </div>
+                  <div class="versao-preview-body">
+                    <iframe
+                      data-src="{{ v.target_url }}"
+                      title="{{ v.titulo }}"
+                      loading="lazy"
+                      sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+                    ></iframe>
+                    <div class="versao-fallback">
+                      <i class="fas fa-external-link-alt" style="font-size:2rem; color:#38bdf8; margin-bottom:10px;"></i>
+                      <p style="color:#94a3b8; margin:0 0 4px;">{{ ui.iframe_unavailable }}</p>
+                      <p style="color:#64748b; font-size:0.85rem; margin:0;">{{ ui.iframe_fallback_hint }}</p>
+                    </div>
+                  </div>
+                </div>
+                <div style="margin-top:18px; text-align:center;">
+                  <a href="{{ v.target_url }}" target="_blank" rel="noopener noreferrer" class="versao-btn">
+                    <i class="fas fa-external-link-alt"></i>
+                    {{ v.link_texto|default:ui.version_visit }}
+                  </a>
+                </div>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+</main>
+
+<!-- Modal da Galeria -->
+<div class="modal-galeria" id="modal-galeria">
+  <span class="modal-fechar" id="modal-fechar">
+    <i class="fas fa-times"></i>
+  </span>
+  <button class="modal-nav modal-prev" id="modal-prev">
+    <i class="fas fa-chevron-left"></i>
+  </button>
+  <button class="modal-nav modal-next" id="modal-next">
+    <i class="fas fa-chevron-right"></i>
+  </button>
+  <div class="modal-imagem-container">
+    <img class="modal-imagem" id="modal-imagem" src="" alt="Imagem ampliada">
+  </div>
+</div>
+
+<!-- Botão Voltar ao Topo -->
+<a href="#" class="scroll-to-top" title="{{ ui.back_to_top }}">
+  <i class="fas fa-arrow-up"></i>
+</a>
+
+<footer>{{ site_config.footer_texto }}</footer>
+
+{{ js_i18n|json_script:"portfolio-i18n" }}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha512-A7AYk1fGKX6S2SsHywmPkrnzTZHrgiVT7GcQkLGDe2ev0aWb8zejytzS8wjo7PGEXKqJOrjQ4oORtnimIRZBtw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+const SEU_USUARIO = "{{ project.github_usuario|escapejs }}";
+const SEU_REPOSITORIO = "{{ project.github_repositorio|escapejs }}";
+</script>
+<script src="{% static 'js/pages/project.js' %}?v=3"></script>
+{% if has_colaboradores %}
+{% include "portfolio/includes/team_modal.html" with members_data=colaboradores_data %}
+{% endif %}
+</body>
+</html>

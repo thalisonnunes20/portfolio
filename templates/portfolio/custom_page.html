@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ ui.html_lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.titulo }} | {{ site_config.nome }}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" integrity="sha512-1cK78a1o+ht2JcaW6g8OXYwqpev9+6GqOkz9xmBN9iUUhIndKtxwILGWYOSibOKjLsEdjyjZvYDq/cZwNeak0w==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="{% static 'css/pages/project.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pages/versoes.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pages/lang_switcher.css' %}">
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+{% include "portfolio/includes/lang_switcher.html" %}
+
+<a href="{% url 'portfolio:home' %}" class="home-btn" title="{{ ui.back_to_portfolio }}"><i class="fas fa-home"></i></a>
+
+<header>
+  <h1 data-aos="fade-up">{{ page.titulo }}</h1>
+  {% if page.subtitulo %}
+  <p data-aos="fade-up" data-aos-delay="200" style="color:#94a3b8;font-size:1.2rem">
+    {{ page.subtitulo }}
+  </p>
+  {% endif %}
+</header>
+
+<main>
+  {% if page.imagem %}
+  <div class="image-container" data-aos="fade-up">
+    <img src="{{ page.imagem.url }}" alt="{{ page.titulo }}">
+  </div>
+  {% endif %}
+
+  <div class="custom-page-card" data-aos="fade-up" data-aos-delay="150">
+    {% for paragraph in paragraphs %}
+      <p>{{ paragraph|linebreaksbr }}</p>
+    {% endfor %}
+  </div>
+</main>
+
+<a href="#" class="scroll-to-top" title="{{ ui.back_to_top }}">
+  <i class="fas fa-arrow-up"></i>
+</a>
+
+<footer>{{ site_config.footer_texto }}</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha512-A7AYk1fGKX6S2SsHywmPkrnzTZHrgiVT7GcQkLGDe2ev0aWb8zejytzS8wjo7PGEXKqJOrjQ4oORtnimIRZBtw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="{% static 'js/pages/project.js' %}?v=3"></script>
+</body>
+</html>

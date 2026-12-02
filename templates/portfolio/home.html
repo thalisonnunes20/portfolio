@@ -1,0 +1,151 @@
+{% load static %}
+<!-- ===================== home.html (HOME) ===================== -->
+<!DOCTYPE html>
+<html lang="{{ ui.html_lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ site_config.titulo_site }}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" integrity="sha512-1cK78a1o+ht2JcaW6g8OXYwqpev9+6GqOkz9xmBN9iUUhIndKtxwILGWYOSibOKjLsEdjyjZvYDq/cZwNeak0w==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="{% static 'css/pages/index.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pages/lang_switcher.css' %}">
+</head>
+<body>
+
+<!-- Canvas global de partículas -->
+<canvas id="particles-canvas"></canvas>
+
+{% include "portfolio/includes/lang_switcher.html" %}
+
+{% if site_config.mostrar_popup_teste %}
+<!-- ===================== POPUP AVISO AMBIENTE DE TESTE ===================== -->
+<div class="popup-overlay" id="testPopup">
+  <div class="popup-card">
+    <button class="popup-close" id="popupClose" title="{{ ui.close_label }}" aria-label="{{ ui.close_label }}"><i class="fas fa-times"></i></button>
+    <div class="popup-badge"><i class="fas fa-flask"></i> {{ ui.popup_badge }}</div>
+    <h2>{{ site_config.popup_titulo }}</h2>
+    <p>{{ site_config.popup_mensagem }}</p>
+    {% if site_config.popup_url %}
+    <a href="{{ site_config.popup_url }}" target="_blank" rel="noopener noreferrer" class="popup-link">
+      <i class="fas fa-arrow-right"></i> {{ site_config.popup_url_label|default:site_config.popup_url }}
+    </a>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+<!-- Menu de Navegação -->
+<nav class="nav-menu">
+  <div class="nav-container">
+    <div class="nav-links">
+      <a href="#inicio">{{ ui.nav_home }}</a>
+      <a href="#projetos">{{ ui.nav_projects }}</a>
+      <a href="#sobre">{{ ui.nav_about }}</a>
+      <a href="#contato">{{ ui.nav_contact }}</a>
+      {% for custom_page in menu_pages %}
+      <a href="{{ custom_page.url }}">{{ custom_page.titulo }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</nav>
+
+<!-- Header Principal -->
+<header id="inicio">
+  <div class="hero-glass" data-aos="fade-up">
+    <h1>{{ site_config.nome }}</h1>
+    <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+      {{ site_config.subtitulo_hero }}
+    </p>
+    <div class="social-icons" data-aos="fade-up" data-aos-delay="400">
+      {% if site_config.github_url %}
+      <a href="{{ site_config.github_url }}" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+      {% endif %}
+      {% if site_config.linkedin_url %}
+      <a href="{{ site_config.linkedin_url }}" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      {% endif %}
+      {% if site_config.email %}
+      <a href="mailto:{{ site_config.email }}" title="Email"><i class="fas fa-envelope"></i></a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<!-- Seção Projetos -->
+<section id="projetos">
+  <h2 class="section-title" data-aos="fade-up">{{ ui.my_projects }}</h2>
+  <p style="text-align:center;max-width:800px;margin:0 auto 40px;color:#94a3b8;line-height:1.6" data-aos="fade-up" data-aos-delay="100">
+    {{ site_config.projetos_intro }}
+  </p>
+
+  <!-- Barra de Pesquisa -->
+  <div class="search-wrapper" data-aos="fade-up" data-aos-delay="150">
+    <div class="search-bar">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" id="searchInput" class="search-input"
+        placeholder="{{ ui.search_placeholder }}"
+        autocomplete="off" spellcheck="false">
+      <button class="search-clear" id="searchClear" title="{{ ui.clear_label }}" aria-label="{{ ui.clear_label }}">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="search-meta" id="searchMeta"></div>
+  </div>
+
+  <!-- Grid renderizado via JS -->
+  <div class="grid" id="projectsGrid"></div>
+
+  <!-- Estado vazio -->
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon"><i class="fas fa-search"></i></div>
+    <h3>{{ ui.empty_title }}</h3>
+    <p>{{ ui.empty_hint }} <button class="empty-reset" id="emptyReset">{{ ui.empty_reset }}</button></p>
+  </div>
+</section>
+
+<!-- Seção Sobre -->
+<section id="sobre">
+  <div class="sobre-container" data-aos="fade-up">
+    <div>
+      <h2 class="section-title" data-aos="fade-up">{{ ui.about_me }}</h2>
+      <p data-aos="fade-up" data-aos-delay="200" class="sobre-texto">
+        {{ site_config.sobre_resumo }}
+      </p>
+      <div style="margin-top:30px" data-aos="fade-up" data-aos-delay="400">
+        <a href="{% url 'portfolio:sobremim' %}" class="btn-saber-mais" style="width:auto;display:inline-flex;text-decoration:none">{{ ui.learn_more }} <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Seção Contato -->
+<section id="contato">
+  <h2 class="section-title" data-aos="fade-up">{{ ui.get_in_touch }}</h2>
+  <div style="text-align:center;margin-top:30px" data-aos="fade-up" data-aos-delay="200">
+    <p style="color:#94a3b8;margin-bottom:30px">{{ site_config.contato_texto }}</p>
+    {% if site_config.email %}
+    <a href="mailto:{{ site_config.email }}" class="btn-saber-mais" style="font-size:1rem;padding:12px 30px;width:auto;text-decoration:none">
+      <i class="fas fa-envelope"></i> {{ ui.send_email }}
+    </a>
+    {% endif %}
+  </div>
+</section>
+
+<footer>
+  <p>{{ site_config.footer_texto }}</p>
+  {% if site_config.footer_subtexto %}
+  <p style="margin-top:10px;font-size:0.9rem;color:#94a3b8">{{ site_config.footer_subtexto }}</p>
+  {% endif %}
+</footer>
+
+<a href="#inicio" class="scroll-to-top" title="{{ ui.back_to_top }}">
+  <i class="fas fa-arrow-up"></i>
+</a>
+
+{{ js_i18n|json_script:"portfolio-i18n" }}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha512-A7AYk1fGKX6S2SsHywmPkrnzTZHrgiVT7GcQkLGDe2ev0aWb8zejytzS8wjo7PGEXKqJOrjQ4oORtnimIRZBtw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="{% static 'js/pages/index.js' %}?v=2"></script>
+</body>
+</html>
