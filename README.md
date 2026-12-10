@@ -1,50 +1,50 @@
-**Português (Brasil)** | [English](./README.en.md)
+[Português (Brasil)](./README.pt.md) | **English**
 
 # Portfolio
 
-Portfolio pessoal desenvolvido para apresentar meus projetos, estudos e experiências nas áreas de infraestrutura, redes e desenvolvimento web.
+Personal portfolio developed to showcase my projects, technical studies, and experience across infrastructure, networking, and web development.
 
-## Sobre o Projeto
+## About the Project
 
-Este portfolio foi criado com foco em:
+This portfolio was built with a focus on:
 
-- Design moderno e responsivo
-- Boa experiência do usuário
-- Performance e organização de código
-- Apresentação estruturada de projetos técnicos
+- Modern and responsive design
+- Smooth user experience
+- Performance and clean code organization
+- Structured presentation of technical projects
 
-O objetivo é centralizar meus trabalhos, estudos de caso de infraestrutura/homelab e formas de contato em um único lugar.
+The goal is to centralize my work, homelab/infrastructure case studies, and contact channels in a single place.
 
 ---
 
-## Tecnologias Utilizadas
+## Technologies Used
 
 - HTML5
 - CSS3
 - JavaScript (Vanilla)
-- JSON (`projects.json` para estruturação dos projetos)
-- Layout Responsivo (Mobile-First)
+- JSON (`projects.json` for project data structuring)
+- Responsive Layout (Mobile-First)
 
 ---
 
-## Funcionalidades
+## Features
 
-- Interface moderna com animações e transições suaves
-- Layout responsivo adaptado para desktop e dispositivos móveis
-- Seção de projetos com páginas dedicadas para mais de 20 estudos de caso
-- Página de perfil profissional (`sobremim`)
-- Página de erro `404.html` personalizada
-- Links diretos para contato e redes sociais
+- Modern interface with subtle animations and visual effects
+- Responsive layout adapted for desktop and mobile devices
+- Projects section featuring dedicated pages for over 20 case studies
+- Professional profile page (`sobremim`)
+- Custom `404.html` error page
+- Direct links for contact and social profiles
 
 ---
 
 ## Preview
 
-Em breve serão adicionadas capturas de tela e o link da versão publicada.
+Screenshots and the live deployment link will be added soon.
 
 ---
 
-## Estrutura do Projeto
+## Project Structure
 
 ```bash
 /
