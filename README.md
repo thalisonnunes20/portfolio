@@ -79,3 +79,15 @@ Screenshots and the live deployment link will be added soon.
 ├── favicon.svg
 ├── index.html
 └── projects.json
+```
+
+Goal
+To serve as a professional showcase and an ongoing study lab for web development and infrastructure documentation.
+
+Contact
+Email: contato@tsnunes.com.br
+
+GitHub: github.com/thalisonnunes20
+
+License
+This project is licensed under the MIT License.
