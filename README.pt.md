@@ -79,3 +79,14 @@ Em breve serão adicionadas capturas de tela e o link da versão publicada.
 ├── favicon.svg
 ├── index.html
 └── projects.json
+```
+
+Objetivo
+Servir como vitrine profissional e laboratório contínuo de estudos em desenvolvimento web e documentação de infraestrutura.
+
+Contato
+Email: contato@tsnunes.com.br
+GitHub: github.com/thalisonnunes20
+
+Licença
+Este projeto está sob a licença MIT.
